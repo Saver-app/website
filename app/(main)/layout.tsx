@@ -153,7 +153,7 @@ export default function RootLayout({
                     title="Support"
                     links={[
                       { label: "Contact Us", href: "/support" },
-                      { label: "Feedback & Roadmap", href: "https://saverapp.canny.io", external: true },
+                      { label: "Feedback & Roadmap", href: "https://feedback.saver-app.com", external: true },
                     ]}
                   />
                   <MultiColumnFooter.Column

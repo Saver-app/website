@@ -2,7 +2,7 @@
 
 Last updated August 27, 2026
 
-This Privacy Policy explains how Saver processes personal data when you use [saver-app.com](https://saver-app.com), [app.saver-app.com](https://app.saver-app.com), the Saver apps for iPhone, iPad, Android, and desktop, Saver browser extensions, the Saver Discord bot and account connection, or Saver support (together, the "Services").
+This Privacy Policy explains how Saver processes personal data when you use [saver-app.com](https://saver-app.com), [app.saver-app.com](https://app.saver-app.com), the Saver apps for iPhone, iPad, Android, and desktop, Saver browser extensions, the Saver Discord bot and account connection, the feedback and roadmap board at [feedback.saver-app.com](https://feedback.saver-app.com), or Saver support (together, the "Services").
 
 The controller for the processing described in this policy is:
 
@@ -26,14 +26,15 @@ Apple, Google, Paddle, Discord, and other providers may also act as independent 
 6. [Shared spaces and invitations](#clausea)
 7. [Browser extensions and share features](#clausec)
 8. [Discord bot and dashboard](#clauseb)
-9. [Purchases and subscriptions](#payments)
-10. [Recipients and service providers](#whoshare)
-11. [International transfers](#intltransfers)
-12. [Retention and deletion](#inforetain)
-13. [Security](#infosafe)
-14. [Your rights and choices](#privacyrights)
-15. [Children](#children)
-16. [Changes and contact](#policyupdates)
+9. [Feedback and roadmap](#feedback)
+10. [Purchases and subscriptions](#payments)
+11. [Recipients and service providers](#whoshare)
+12. [International transfers](#intltransfers)
+13. [Retention and deletion](#inforetain)
+14. [Security](#infosafe)
+15. [Your rights and choices](#privacyrights)
+16. [Children](#children)
+17. [Changes and contact](#policyupdates)
 
 <span id="scope"></span>
 
@@ -223,6 +224,11 @@ The web app and other Saver clients do use necessary storage and provider-contro
       <td>App databases, preferences, caches, files, and provider credential stores</td>
       <td>Support offline content, settings, Firebase cache and sessions, Google sign-in, and RevenueCat purchaser and entitlement state. Offline data may remain after sign-out.</td>
     </tr>
+    <tr>
+      <td>Feedback board</td>
+      <td>Session cookie <code>__Host-saver_feedback_session</code>, local storage</td>
+      <td>Keep you signed in to feedback.saver-app.com for up to 60 days after your last visit, and remember your language and appearance choice. Sign out to remove the cookie. Google and Apple sign-in scripts load only when you open sign-in.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -251,7 +257,7 @@ Content in a shared space is visible to authorised members and may be edited, as
 
 Anyone who has a valid invitation link may be able to retrieve limited invitation-preview information, such as the space name, before signing in. Link-preview systems may also request that information. Preview responses can be cached briefly. Do not publish an invitation link where unintended recipients can access it.
 
-If you leave a space or delete your account, content you contributed to a space owned by someone else may remain so the shared workspace continues to function. The content may continue to contain your contributor identifier unless it is removed or anonymised. You can ask us to assess a deletion or anonymisation request through the methods in section 14.
+If you leave a space or delete your account, content you contributed to a space owned by someone else may remain so the shared workspace continues to function. The content may continue to contain your contributor identifier unless it is removed or anonymised. You can ask us to assess a deletion or anonymisation request through the methods in section 15.
 
 Only invite people and add information about them when you have authority to do so. Other members are independent recipients of information you choose to share with them.
 
@@ -292,9 +298,35 @@ Guild appearance features may store a custom nickname, biography, avatar, banner
 
 Selected messages and attachments can contain another person's personal or sensitive information. Use these commands only when you have authority to process and copy that content. Saver may log errors needed to diagnose a failed bot request; do not use the bot to transmit secrets.
 
+<span id="feedback"></span>
+
+## 9. Feedback and roadmap
+
+{/* Draft for Paul to review before it goes live: the hosting provider of the server, and whether the server keeps access logs (nginx) and for how long. */}
+
+At [feedback.saver-app.com](https://feedback.saver-app.com) anyone can read feedback posts, comments, their status history, and the roadmap without an account. To post, vote, comment, or report, you sign in with your Saver account, either on the page or from a Saver app.
+
+When you sign in, Firebase confirms your Saver account to the feedback server, which then receives your Firebase user ID, your email address and whether it is verified, and the name on your Saver account. The server stores:
+
+- your Firebase user ID, email address, and the public name you choose (we suggest the first word of your Saver name, never your email address);
+- the posts, comments, votes, and reports you submit, with their times, and the apps you mark a post as relevant to; and
+- a session record for each browser you sign in with.
+
+**What is public:** posts and comments with your public name and dates, and the number of votes a post has. Your email address is never shown, not even to Saver administrators, and nobody can see who voted for a post.
+
+**Opening the board from an app:** a signed-in Saver app sends its sign-in token to the feedback server and receives a code that works once and for two minutes. The app opens the board with that code in the address fragment, which browsers do not send to servers; the page exchanges it for a session.
+
+**Moderation and notifications:** Saver administrators can change a post's status, merge duplicate posts (votes move to the remaining post), hide posts or comments, and suspend accounts that misuse the board. When someone posts or reports content, the post title or report reason and note, the public name of the person, and a link are sent to a private Saver team channel on Discord.
+
+**Abuse prevention:** the server counts requests per account, and sign-in attempts per IP address, in memory to limit spam. These counters are not written to disk.
+
+**Legal bases:** providing the board you choose to use (Article 6(1)(b)); our legitimate interests in learning what users need, keeping the board free of spam and abuse, and keeping it secure (Article 6(1)(f)).
+
+**Retention and deletion:** your account, sessions, and votes remain until you delete your feedback data on the account page of the board or ask us to. Your posts and comments then remain part of the public discussion without your name; you can delete your own post while nobody else has voted for it, and ask us to remove other content you wrote. Deleting your Saver account does not yet remove your feedback data automatically; use the account page first or contact us. The server keeps daily copies of its database for 14 days.
+
 <span id="payments"></span>
 
-## 9. Purchases and subscriptions
+## 10. Purchases and subscriptions
 
 The provider shown at checkout processes the purchase:
 
@@ -310,7 +342,7 @@ Deleting a Saver account does not automatically cancel a subscription or erase t
 
 <span id="whoshare"></span>
 
-## 10. Recipients and service providers
+## 11. Recipients and service providers
 
 We disclose data only as needed for the Services, at your direction, or as required by law. Current recipient categories include:
 
@@ -381,7 +413,7 @@ We do not sell personal data, share it with data brokers, or disclose it for cro
 
 <span id="intltransfers"></span>
 
-## 11. International transfers
+## 12. International transfers
 
 Saver's primary Cloud Firestore database is configured for Firebase's `eur3` European multi-region. Not every component remains in the EEA: Firebase Authentication operates from the United States; Saver Cloud Functions use Firebase's default US region unless a function specifies otherwise; and global providers such as Cloudflare, Vercel, Google, Apple, RevenueCat, Paddle, Discord, Resend, Web3Forms, and their subprocessors may process data in the United States or other countries.
 
@@ -391,7 +423,7 @@ You may contact us for more information about the safeguard relevant to a partic
 
 <span id="inforetain"></span>
 
-## 12. Retention and deletion
+## 13. Retention and deletion
 
 We keep data only for as long as needed for the purpose described, taking account of account status, user controls, shared-content integrity, security, disputes, provider rules, backup cycles, and legal requirements.
 
@@ -405,11 +437,11 @@ We keep data only for as long as needed for the purpose described, taking accoun
 - **Support:** we retain correspondence for as long as needed to answer the request, maintain an appropriate support history, resolve disputes, and comply with law. Web3Forms states that form submissions may be retained for up to three years unless deleted sooner or a shorter plan period applies.
 - **Technical logs:** hosting, authentication, function, bot, CDN, and security providers keep logs for their documented operational or security periods; records connected to an incident or claim may be retained longer where necessary.
 
-Account deletion is separate from subscription cancellation. Before deleting an account or local app data, keep your own copy of content you need. Saver does not currently provide a complete automated export in every client, but you may request a copy through section 14.
+Account deletion is separate from subscription cancellation. Before deleting an account or local app data, keep your own copy of content you need. Saver does not currently provide a complete automated export in every client, but you may request a copy through section 15.
 
 <span id="infosafe"></span>
 
-## 13. Security
+## 14. Security
 
 We use measures appropriate to the nature of the data and Services, including encrypted transport, provider encryption at rest for supported cloud services, Firebase authentication and access rules, permission-based shared spaces, App Check and reCAPTCHA abuse protection, restricted administrative access, and service-provider agreements.
 
@@ -423,7 +455,7 @@ If you believe your account or data is at risk, contact [support@saver-app.dev](
 <span id="request"></span>
 <span id="withdrawconsent"></span>
 
-## 14. Your rights and choices
+## 15. Your rights and choices
 
 Depending on the law that applies, you may have rights to:
 
@@ -444,7 +476,7 @@ Saver does not use personal data for targeted advertising, sell it, or make deci
 
 <span id="children"></span>
 
-## 15. Children
+## 16. Children
 
 Saver is not directed to children under 13 or under any higher minimum age required by applicable law or the platform through which they use Saver. A minor who cannot validly agree to the Services independently must have a parent or legal guardian act as required by local law.
 
@@ -452,7 +484,7 @@ If you believe a child used Saver contrary to these requirements, contact [conta
 
 <span id="policyupdates"></span>
 
-## 16. Changes and contact
+## 17. Changes and contact
 
 We may update this policy when the Services, providers, or legal requirements change. The date at the top identifies the current version. If a change materially affects ongoing processing, we will provide additional notice where required.
 
