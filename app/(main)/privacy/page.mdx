@@ -1,8 +1,8 @@
 # Saver Privacy Policy and Your Data Rights
 
-Last updated August 27, 2026
+Last updated November 21, 2026
 
-This Privacy Policy explains how Saver processes personal data when you use [saver-app.com](https://saver-app.com), [app.saver-app.com](https://app.saver-app.com), the Saver apps for iPhone, iPad, Android, and desktop, Saver browser extensions, the Saver Discord bot and account connection, the feedback and roadmap board at [feedback.saver-app.com](https://feedback.saver-app.com), or Saver support (together, the "Services").
+This Privacy Policy explains how Saver processes personal data when you use [saver-app.com](https://saver-app.com), [app.saver-app.com](https://app.saver-app.com), the Saver apps for iPhone, iPad, Android, and desktop, Saver browser extensions, the Saver Discord bot and account connection, the feedback and roadmap board at [feedback.saver-app.com](https://feedback.saver-app.com), Saver Translate at [translate.saver-app.com](https://translate.saver-app.com), or Saver support (together, the "Services").
 
 The controller for the processing described in this policy is:
 
@@ -26,7 +26,7 @@ Apple, Google, Paddle, Discord, and other providers may also act as independent 
 6. [Shared spaces and invitations](#clausea)
 7. [Browser extensions and share features](#clausec)
 8. [Discord bot and dashboard](#clauseb)
-9. [Feedback and roadmap](#feedback)
+9. [Feedback board and Saver Translate](#feedback)
 10. [Purchases and subscriptions](#payments)
 11. [Recipients and service providers](#whoshare)
 12. [International transfers](#intltransfers)
@@ -98,6 +98,10 @@ When you link Discord, install the bot, or invoke a bot feature, we may process 
 
 For a message command, Discord provides the selected message. Saver may process its text, links, embeds, components, attachment names, URLs, and supported attachment content to carry out the command. If you customise a bot for a guild, we may also process the guild ID, updater's Discord ID, nickname, biography, avatar, banner, and update time.
 
+### Feedback and translation data
+
+If you sign in to the feedback board or to Saver Translate, we process your Firebase user ID, your email address, a public name or username, and the posts, comments, votes, reports, translations, and reviews you submit there. Section 9 describes both sites.
+
 ### Purchase and subscription data
 
 Saver may receive and store a provider customer or app-user ID, product and plan, entitlement status, transaction or event identifier, purchase and renewal status, environment, limits, currency or price information, and processing timestamps.
@@ -148,6 +152,11 @@ Where the GDPR or UK GDPR applies, we rely on the following legal bases:
       <td>Provide shared spaces, invitations, extensions, share features, and Discord features</td>
       <td>Content, collaboration, tab, share, Discord, and permission data</td>
       <td>Performance of a contract (Article 6(1)(b)); legitimate interests in secure collaboration and enforcing permissions (Article 6(1)(f))</td>
+    </tr>
+    <tr>
+      <td>Provide the feedback board and Saver Translate</td>
+      <td>Account identifiers, public name or username, posts, comments, votes, reports, translations, and reviews</td>
+      <td>Performance of a contract (Article 6(1)(b)); legitimate interests in learning what users need, crediting and checking contributions, and preventing spam and abuse (Article 6(1)(f))</td>
     </tr>
     <tr>
       <td>Administer plans, purchases, refunds, and entitlements</td>
@@ -227,7 +236,12 @@ The web app and other Saver clients do use necessary storage and provider-contro
     <tr>
       <td>Feedback board</td>
       <td>Session cookie <code>__Host-saver_feedback_session</code>, local storage</td>
-      <td>Keep you signed in to feedback.saver-app.com for up to 60 days after your last visit, and remember your language and appearance choice. Sign out to remove the cookie. Google and Apple sign-in scripts load only when you open sign-in.</td>
+      <td>Keep you signed in to feedback.saver-app.com for up to 60 days after your last visit, and remember your language and appearance choice. Sign out to remove the cookie. Firebase, App Check with reCAPTCHA v3, and the Google and Apple sign-in scripts load only when you open sign-in; reCAPTCHA can then set its <code>_GRECAPTCHA</code> cookie.</td>
+    </tr>
+    <tr>
+      <td>Saver Translate</td>
+      <td>Session cookie <code>saver_translate_session</code>, local storage</td>
+      <td>Keep you signed in to translate.saver-app.com for up to 60 days after your last visit, and remember your appearance choice. Sign out to remove the cookie. Every page requires sign-in, so Firebase, App Check with reCAPTCHA v3, and the Google and Apple sign-in scripts load when the sign-in page opens.</td>
     </tr>
   </tbody>
 </table>
@@ -300,9 +314,11 @@ Selected messages and attachments can contain another person's personal or sensi
 
 <span id="feedback"></span>
 
-## 9. Feedback and roadmap
+## 9. Feedback board and Saver Translate
 
-{/* Draft for Paul to review before it goes live: the hosting provider of the server, and whether the server keeps access logs (nginx) and for how long. */}
+The feedback board and Saver Translate are separate websites that you sign in to with your Saver account. This section describes what each of them stores and shows.
+
+### Feedback and roadmap board
 
 At [feedback.saver-app.com](https://feedback.saver-app.com) anyone can read feedback posts, comments, their status history, and the roadmap without an account. To post, vote, comment, or report, you sign in with your Saver account, either on the page or from a Saver app.
 
@@ -312,17 +328,41 @@ When you sign in, Firebase confirms your Saver account to the feedback server, w
 - the posts, comments, votes, and reports you submit, with their times, and the apps you mark a post as relevant to; and
 - a session record for each browser you sign in with.
 
-**What is public:** posts and comments with your public name and dates, and the number of votes a post has. Your email address is never shown, not even to Saver administrators, and nobody can see who voted for a post.
+**What is public:** posts and comments with your public name and dates, and the number of votes a post has. Your email address is never shown on the board, not even on its administration pages, and nobody can see who voted for a post.
 
 **Opening the board from an app:** a signed-in Saver app sends its sign-in token to the feedback server and receives a code that works once and for two minutes. The app opens the board with that code in the address fragment, which browsers do not send to servers; the page exchanges it for a session.
 
-**Moderation and notifications:** Saver administrators can change a post's status, merge duplicate posts (votes move to the remaining post), hide posts or comments, and suspend accounts that misuse the board. When someone posts or reports content, the post title or report reason and note, the public name of the person, and a link are sent to a private Saver team channel on Discord.
+**Moderation and notifications:** Saver administrators can change a post's status, merge duplicate posts (votes move to the remaining post), hide posts or comments, and suspend accounts that misuse the board. When someone posts or reports content, the post title or report reason and note, the public name of the person, and a link may be sent to a private Saver team channel on Discord.
 
 **Abuse prevention:** the server counts requests per account, and sign-in attempts per IP address, in memory to limit spam. These counters are not written to disk.
 
-**Legal bases:** providing the board you choose to use (Article 6(1)(b)); our legitimate interests in learning what users need, keeping the board free of spam and abuse, and keeping it secure (Article 6(1)(f)).
-
 **Retention and deletion:** your account, sessions, and votes remain until you delete your feedback data on the account page of the board or ask us to. Your posts and comments then remain part of the public discussion without your name; you can delete your own post while nobody else has voted for it, and ask us to remove other content you wrote. Deleting your Saver account does not yet remove your feedback data automatically; use the account page first or contact us. The server keeps daily copies of its database for 14 days.
+
+<span id="translate"></span>
+
+### Saver Translate
+
+At [translate.saver-app.com](https://translate.saver-app.com) volunteers suggest and review translations of the texts in the Saver apps. Every page requires you to sign in with your Saver account.
+
+When you sign in, Firebase confirms your Saver account to the Saver Translate server, which then receives your Firebase user ID, your email address and whether it is verified, and the name on your Saver account. The server stores:
+
+- your Firebase user ID, your email address, a display name, and a username. Both names are first taken from the name on your Saver account or, if it has none, from the part of your email address before the @ sign. You can change the display name in your profile;
+- the languages you choose, the translations you suggest, your votes and comments, the reviews you give, any request for reviewer rights with its message, and a record of these actions with their times; and
+- a session record for each browser or app you sign in with.
+
+**What other contributors see:** everyone who is signed in to Saver Translate can see your username, display name, languages, reviewer role, the date you joined, and your contributions and activity. Your email address is visible only to you and to Saver administrators.
+
+**What becomes public:** accepted translations are added to Saver's public translations repository on GitHub and are shipped with the Saver apps. The repository records the usernames of the people who translated or reviewed the texts in an update and, for each reviewed text, the reviewer's username and the date of the review. This information is public and stays in the repository's history.
+
+**Abuse prevention:** the server counts sign-in attempts per IP address in memory to limit abuse. These counters are not written to disk.
+
+**Retention and deletion:** your account and contributions remain until you ask us to delete them. Saver Translate does not have its own delete control yet, so use the methods in section 15. Accepted translations remain part of Saver, and usernames already published in the repository's history may remain there. Deleting your Saver account does not yet remove your Saver Translate data automatically.
+
+### Hosting, server logs, and legal bases
+
+Both sites run on a server in Frankfurt am Main, Germany, that Saver rents from the hosting provider Datalix, with Cloudflare in front of it. The web server logs each request with the IP address, date and time, requested address, response status, referrer, and browser identifier, and keeps these logs for 14 days to find errors and stop abuse.
+
+The legal bases are providing the site you choose to use (Article 6(1)(b)) and our legitimate interests in learning what users need, crediting and checking contributions, keeping both sites free of spam and abuse, and keeping them secure (Article 6(1)(f)).
 
 <span id="payments"></span>
 
@@ -363,6 +403,10 @@ We disclose data only as needed for the Services, at your direction, or as requi
       <td>Hosting for the public marketing website; processes website requests and associated technical logs.</td>
     </tr>
     <tr>
+      <td><a href="https://datalix.eu/privacypolicy">Datalix</a></td>
+      <td>Server hosting in Frankfurt am Main, Germany, for the feedback board and Saver Translate; the server holds their databases, backups, and web-server logs.</td>
+    </tr>
+    <tr>
       <td><a href="https://firebase.google.com/support/privacy/">Google and Firebase</a></td>
       <td>Authentication, Firestore database and cache, Cloud Functions, Firebase Hosting, App Check and reCAPTCHA, Google sign-in, Google-hosted web assets, Google Play distribution, and Google Play purchases. Processes the relevant account, content, purchase, request, and security data.</td>
     </tr>
@@ -380,7 +424,11 @@ We disclose data only as needed for the Services, at your direction, or as requi
     </tr>
     <tr>
       <td><a href="https://discord.com/privacy">Discord</a></td>
-      <td>Discord account linking, bot interactions, guild and channel delivery, selected content, attachments, customisation, and Discord purchases when offered.</td>
+      <td>Discord account linking, bot interactions, guild and channel delivery, selected content, attachments, customisation, Discord purchases when offered, and notices to the Saver team about new feedback posts and reports.</td>
+    </tr>
+    <tr>
+      <td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></td>
+      <td>Hosts Saver's public translations repository; receives accepted translations together with the usernames of the people who translated or reviewed them.</td>
     </tr>
     <tr>
       <td><a href="https://resend.com/legal/privacy-policy">Resend</a></td>
@@ -415,7 +463,7 @@ We do not sell personal data, share it with data brokers, or disclose it for cro
 
 ## 12. International transfers
 
-Saver's primary Cloud Firestore database is configured for Firebase's `eur3` European multi-region. Not every component remains in the EEA: Firebase Authentication operates from the United States; Saver Cloud Functions use Firebase's default US region unless a function specifies otherwise; and global providers such as Cloudflare, Vercel, Google, Apple, RevenueCat, Paddle, Discord, Resend, Web3Forms, and their subprocessors may process data in the United States or other countries.
+Saver's primary Cloud Firestore database is configured for Firebase's `eur3` European multi-region, and the server for the feedback board and Saver Translate is in Germany. Not every component remains in the EEA: Firebase Authentication operates from the United States; Saver Cloud Functions use Firebase's default US region unless a function specifies otherwise; and global providers such as Cloudflare, Vercel, Google, Apple, RevenueCat, Paddle, Discord, GitHub, Resend, Web3Forms, and their subprocessors may process data in the United States or other countries.
 
 Where GDPR Chapter V applies, transfers are protected by an adequacy decision, the EU-US Data Privacy Framework where applicable to the recipient, the European Commission's Standard Contractual Clauses with supplementary measures where appropriate, or another lawful transfer mechanism. We do not rely on accepting the Terms of Service as consent to routine international transfers.
 
@@ -435,7 +483,8 @@ We keep data only for as long as needed for the purpose described, taking accoun
 - **Discord:** an active account mapping and its bot preferences are removed when you disconnect Discord or complete account deletion. Saver items created from Discord remain until deleted like other Saver content. Copies sent back to Discord remain under Discord and channel controls. Guild appearance settings can remain until they are reset or no longer needed for the guild feature.
 - **Purchases:** Saver and payment providers retain purchase, entitlement, refund, tax, fraud, and accounting records for their legitimate and statutory periods. Provider records are not erased merely because a Saver account is deleted.
 - **Support:** we retain correspondence for as long as needed to answer the request, maintain an appropriate support history, resolve disputes, and comply with law. Web3Forms states that form submissions may be retained for up to three years unless deleted sooner or a shorter plan period applies.
-- **Technical logs:** hosting, authentication, function, bot, CDN, and security providers keep logs for their documented operational or security periods; records connected to an incident or claim may be retained longer where necessary.
+- **Feedback board and Saver Translate:** kept and deleted as described in section 9.
+- **Technical logs:** hosting, authentication, function, bot, CDN, and security providers keep logs for their documented operational or security periods; the server for the feedback board and Saver Translate keeps its web-server logs for 14 days. Records connected to an incident or claim may be retained longer where necessary.
 
 Account deletion is separate from subscription cancellation. Before deleting an account or local app data, keep your own copy of content you need. Saver does not currently provide a complete automated export in every client, but you may request a copy through section 15.
 
