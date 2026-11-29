@@ -1,0 +1,45 @@
+# Saver
+
+> Saver is an app that keeps tasks, bookmarks, and habits together in shared spaces. It runs on iPhone, Android, and the web, with browser extensions for Safari and Chrome, a Discord bot, and a reMarkable integration. Offline use on the phone is free, unlimited, and needs no account.
+
+Saver is also listed as "Saver: Tasks, Habits & Links" on the App Store and as "Saver: Tasks, Bookmarks & Habits" elsewhere. Its website is saver-app.com. It is not related to other apps named "Saver".
+
+## What it does
+
+- Spaces: one space per trip, course, household, or project. Each space holds tasks, lists, bookmarks, and habits.
+- Sharing: invite other people into a space, and everyone works from the same items.
+- Capture: save links and text from the phone's share sheet, from Safari or Chrome, from Discord, or from a reMarkable tablet.
+- Offline: spaces work offline on the phone without an account. Sync is optional.
+- Habits: recurring habits with streaks.
+
+## Pricing
+
+- Free: €0. Unlimited offline use, plus sync for 2 spaces, 75 tasks, 25 bookmarks, 3 active habits, and 2 collaborators.
+- Plus: €3.99 a month or €39.99 a year. Sync for 6 spaces, 750 tasks, 300 bookmarks, 15 active habits, and 5 collaborators.
+- Pro: €5.99 a month or €59.99 a year. Sync for 20 spaces, 3,000 tasks, 1,500 bookmarks, 50 active habits, and 10 collaborators, plus custom Discord bot branding.
+
+## Pages
+
+- [Home](https://saver-app.com/): overview, platforms, and pricing
+- [Download](https://saver-app.com/download): every platform Saver runs on
+- [Release notes](https://saver-app.com/release-notes): what changed in each version
+- [Support](https://saver-app.com/support): contact and help
+
+## Docs
+
+- [Docs overview](https://docs.saver-app.com/): how Saver works
+- [Getting started](https://docs.saver-app.com/getting-started): install Saver and start, with or without an account
+- [Spaces](https://docs.saver-app.com/features/spaces): what a space is and how sharing works
+- [Bookmarks](https://docs.saver-app.com/features/bookmarks): saving links in folders
+- [Browser extension](https://docs.saver-app.com/browser-extension): saving from Chrome and Safari
+- [Discord bot](https://docs.saver-app.com/discord-bot): using Saver from Discord
+- [reMarkable](https://docs.saver-app.com/remarkable): pairing a reMarkable tablet
+- [Pricing](https://docs.saver-app.com/pricing): plans and limits in detail
+- [FAQ](https://docs.saver-app.com/faq): accounts, offline use, limits, sharing, streaks, subscriptions
+- [Docs index for language models](https://docs.saver-app.com/llms.txt)
+
+## Get Saver
+
+- [App Store (iPhone)](https://apps.apple.com/app/id6766563672)
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.saverapp.paket)
+- [Web app](https://app.saver-app.com)
