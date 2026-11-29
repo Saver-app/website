@@ -70,6 +70,11 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {/*
+          Tells AI agents where the site's summary for language models is,
+          the way the llms.txt proposal asks for it.
+        */}
+        <link rel="describedby" href="/llms.txt" />
 
         <ThemeStyle />
         <MaterialSymbolsLink />

@@ -140,3 +140,39 @@ test("the sitemap lists every page once", async ({ request }) => {
     expect(urls).toContain(path === "/" ? SITE_URL : `${SITE_URL}${path}`);
   }
 });
+
+test("llms.txt is served, every page points to it, and it quotes the plans of the home page", async ({
+  page,
+  request,
+}) => {
+  const response = await request.get("/llms.txt");
+  expect(response.ok()).toBe(true);
+
+  const text = await response.text();
+  expect(text.startsWith("# Saver\n")).toBe(true);
+
+  for (const path of PAGES) {
+    await page.goto(path);
+    await expect(
+      page.locator('link[rel="describedby"]'),
+      `${path} link to llms.txt`,
+    ).toHaveAttribute("href", "/llms.txt");
+  }
+
+  /*
+    llms.txt repeats the plans in its own words, so a price or a limit that
+    changes on the home page has to change there too.
+  */
+  await page.goto("/");
+  const pricing = await page.locator("#pricing").innerText();
+  const plans = text
+    .split("\n")
+    .filter((line) => /^- (Free|Plus|Pro), €/.test(line));
+  expect(plans).toHaveLength(3);
+
+  for (const plan of plans) {
+    for (const figure of plan.match(/€?\d[\d.,]*\d|€?\d/g) ?? []) {
+      expect(pricing, `"${figure}" in llms.txt`).toContain(figure);
+    }
+  }
+});

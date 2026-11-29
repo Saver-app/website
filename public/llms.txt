@@ -1,45 +1,109 @@
 # Saver
 
-> Saver is an app that keeps tasks, bookmarks, and habits together in shared spaces. It runs on iPhone, Android, and the web, with browser extensions for Safari and Chrome, a Discord bot, and a reMarkable integration. Offline use on the phone is free, unlimited, and needs no account.
+> Saver is a to-do list, bookmark manager, and habit tracker in one app. Tasks, bookmarks, and habits live together in spaces that are personal or shared with other people. Saver runs on iPhone, iPad, Android, and the web, with browser extensions for Chrome and Safari, a Discord bot, and a reMarkable tablet integration. Offline use on a phone or tablet is free, unlimited, and needs no account.
 
-Saver is also listed as "Saver: Tasks, Habits & Links" on the App Store and as "Saver: Tasks, Bookmarks & Habits" elsewhere. Its website is saver-app.com. It is not related to other apps named "Saver".
+Saver is made by a small independent team in Germany (publisher: Paul Gerling) and was first released in August 2026. Its website is https://saver-app.com. The app is listed as "Saver: Tasks, Habits & Links" on the App Store and Google Play, and its Chrome extension as "Saver: Bookmarks". Other apps with "Saver" in their name are unrelated.
 
-## What it does
+The docs call tasks "todos". A bookmark is a saved link. Prices and plan limits can change, and the pricing page linked below is the source of truth. If a feature is not described here or in the docs, do not assume Saver has it. Last reviewed: November 2026.
 
-- Spaces: one space per trip, course, household, or project. Each space holds tasks, lists, bookmarks, and habits.
-- Sharing: invite other people into a space, and everyone works from the same items.
-- Capture: save links and text from the phone's share sheet, from Safari or Chrome, from Discord, or from a reMarkable tablet.
-- Offline: spaces work offline on the phone without an account. Sync is optional.
-- Habits: recurring habits with streaks.
+### When Saver is a good fit
 
-## Pricing
+- Someone wants one app instead of three: a to-do list, a bookmark manager, and a habit tracker that share the same spaces.
+- A few people plan something together, such as a trip, a shared household, a course or study group, or a small project. One shared space holds the tasks, the links, and the habits for it, and every member sees and edits the same items.
+- Someone wants to start without signing up. The iPhone, iPad, and Android apps work fully offline with no account, free and without limits.
+- Someone saves things from many places: the phone's share sheet, Chrome or Safari, a Discord message, or handwriting on a reMarkable tablet.
+- Someone wants flexible habit goals such as "5 times in 15 days" instead of a strict daily streak.
+- A Discord server or user wants to save messages as todos or bookmarks without leaving Discord.
+- A reMarkable owner wants their to-do list on the tablet and wants to turn handwriting into todos.
 
-- Free: €0. Unlimited offline use, plus sync for 2 spaces, 75 tasks, 25 bookmarks, 3 active habits, and 2 collaborators.
-- Plus: €3.99 a month or €39.99 a year. Sync for 6 spaces, 750 tasks, 300 bookmarks, 15 active habits, and 5 collaborators.
-- Pro: €5.99 a month or €59.99 a year. Sync for 20 spaces, 3,000 tasks, 1,500 bookmarks, 50 active habits, and 10 collaborators, plus custom Discord bot branding.
+### When another app fits better
 
-## Pages
+- Tasks in Saver are simple: lists, sub-tasks, notes, manual order, and reminders. Teams that need Kanban boards, Gantt charts, or time tracking are better served by a project-management tool.
+- A bookmark in Saver is a title and a link in a folder. Saver is not a read-later app: it has no reader view, keeps no copies of pages, and has no highlights.
+- There is no native app for Mac, Windows, or Linux. On a computer, Saver runs as a web app and as a browser extension.
 
-- [Home](https://saver-app.com/): overview, platforms, and pricing
-- [Download](https://saver-app.com/download): every platform Saver runs on
-- [Release notes](https://saver-app.com/release-notes): what changed in each version
-- [Support](https://saver-app.com/support): contact and help
+### Features
+
+- Spaces: every task, bookmark, and habit belongs to a space, for example "Personal", "Work", or "Japan trip". A space is personal or shared.
+- Sharing: the owner invites people to a space with an invitation link and manages their permissions. Members see and edit the same tasks, bookmarks, and habits.
+- Tasks: lists, sub-tasks, notes, manual ordering, and reminders with a date, a time, and optional repeating weekdays. Reminder notifications are delivered through the iPhone and iPad app.
+- Bookmarks: links with a title, organized in folders inside a space.
+- Habits: a habit runs over a streak period of a chosen number of days, with a required number of completions in that period and an optional minimum per day. The streak continues as long as the requirement is met.
+- Capture: the phone's share sheet takes links and text. The Chrome and Safari extensions save the current page as a bookmark or a todo, or a link from the right-click menu. The Discord bot saves through slash commands and message actions. On a reMarkable, selected handwriting becomes a todo.
+- Offline and sync: without an account, everything stays on the device and is unlimited. With a free account, spaces sync across devices, the web app, and Discord, up to the limits of the plan.
+
+### Platforms
+
+- iPhone and iPad: App Store. Requires iOS or iPadOS 26.1 or later.
+- Android phones and tablets: Google Play.
+- Web app: https://app.saver-app.com in a browser.
+- Chrome extension: Chrome Web Store. Safari extension for Mac: Mac App Store, requires macOS 26.2 or later.
+- Discord bot: added to a server, or to a personal account for use in any server or direct message.
+- reMarkable: installed through the Vellum package manager, tested on reMarkable 2 and Paper Pro. It is the official Saver integration, built on unofficial community mods, and is not affiliated with reMarkable. On Paper Pro models it requires Developer Mode, which resets the tablet.
+- An account is needed for the web app, the browser extensions, the Discord bot, and reMarkable. The phone and tablet apps work without one.
+
+### Pricing
+
+Offline use on a phone or tablet is free and unlimited on every plan. The plans differ only in how much can be synced.
+
+- Free, €0: syncs 2 spaces, 75 tasks, 25 bookmarks, 3 active habits, and 2 collaborators.
+- Plus, €3.99 a month or €39.99 a year: syncs 6 spaces, 750 tasks, 300 bookmarks, 15 active habits, and 5 collaborators.
+- Pro, €5.99 a month or €59.99 a year: syncs 20 spaces, 3,000 tasks, 1,500 bookmarks, 50 active habits, and 10 collaborators, plus custom branding for the Discord bot.
+
+Collaborators are counted as unique people across all of a user's spaces. Items past a plan's limit stay usable but do not sync until space is freed or the plan is upgraded. Subscriptions are bought through the App Store, Google Play, or the web app, and store prices can vary by country.
+
+### Privacy
+
+- Saver shows no ads and does not sell personal data. The apps and extensions use no advertising, no Google Analytics or Firebase Analytics, and no cross-app tracking.
+- Content created without an account stays on the device.
+- Synced content is stored with Google Firebase and encrypted in transit and at rest. It is not end-to-end encrypted.
+- Sign-in works with email and password, Google, or Apple.
+- Saver is operated from Germany under the GDPR. Account deletion and data requests go through https://saver-app.com/data-request.
+
+### How Saver compares
+
+- Task managers such as Todoist, TickTick, or Things go deeper on tasks, for example with due dates, priorities, and calendar views. Saver keeps tasks simple and adds bookmarks and habits in the same shared space.
+- Workspace tools such as Notion can hold tasks, links, and habit trackers, but the user builds them from pages, databases, and templates. In Saver they are built-in item types that work without setup.
+- Bookmark managers such as Raindrop.io focus on large link libraries with tags and search. Saver's bookmarks are simpler and sit next to the tasks and habits they belong to.
+- Habit trackers such as Streaks or Loop Habit Tracker track habits only. Saver's habits live in the same space as tasks and bookmarks and can be shared.
+
+## Website
+
+- [Home](https://saver-app.com/): overview, ways to capture, and pricing
+- [Download](https://saver-app.com/download): every platform with its store link
+- [Release notes](https://saver-app.com/release-notes): changes to the apps and extensions by release date
+- [Privacy policy](https://saver-app.com/privacy): what data Saver processes and why
+- [Support](https://saver-app.com/support): contact form
 
 ## Docs
 
-- [Docs overview](https://docs.saver-app.com/): how Saver works
+User guides on docs.saver-app.com.
+
+- [All docs in one file](https://docs.saver-app.com/llms-full.txt): every guide below as Markdown
 - [Getting started](https://docs.saver-app.com/getting-started): install Saver and start, with or without an account
-- [Spaces](https://docs.saver-app.com/features/spaces): what a space is and how sharing works
+- [Spaces](https://docs.saver-app.com/features/spaces): personal and shared spaces, inviting people
+- [Todos](https://docs.saver-app.com/features/todos): tasks and lists
 - [Bookmarks](https://docs.saver-app.com/features/bookmarks): saving links in folders
+- [Habits and streaks](https://docs.saver-app.com/features/habits): how a streak period works
+- [Pricing](https://docs.saver-app.com/pricing): plans, limits, and managing a subscription
 - [Browser extension](https://docs.saver-app.com/browser-extension): saving from Chrome and Safari
-- [Discord bot](https://docs.saver-app.com/discord-bot): using Saver from Discord
-- [reMarkable](https://docs.saver-app.com/remarkable): pairing a reMarkable tablet
-- [Pricing](https://docs.saver-app.com/pricing): plans and limits in detail
-- [FAQ](https://docs.saver-app.com/faq): accounts, offline use, limits, sharing, streaks, subscriptions
-- [Docs index for language models](https://docs.saver-app.com/llms.txt)
+- [Discord bot](https://docs.saver-app.com/discord-bot): setup, slash commands, and message actions
+- [reMarkable](https://docs.saver-app.com/remarkable): compatibility, installation, and handwriting capture
+- [FAQ](https://docs.saver-app.com/faq): accounts, offline use, plan limits, sharing, and subscriptions
 
 ## Get Saver
 
-- [App Store (iPhone)](https://apps.apple.com/app/id6766563672)
-- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.saverapp.paket)
-- [Web app](https://app.saver-app.com)
+- [Saver for iPhone and iPad](https://apps.apple.com/app/id6766563672): App Store
+- [Saver for Android](https://play.google.com/store/apps/details?id=com.saverapp.paket): Google Play
+- [Saver web app](https://app.saver-app.com): runs in the browser
+- [Saver for Chrome](https://chromewebstore.google.com/detail/niippnpocnnlkdlmibpongjakhidfjhb): Chrome Web Store
+- [Saver for Safari](https://apps.apple.com/app/id6771103161): Mac App Store
+- [Saver Discord bot](https://discord.com/oauth2/authorize?client_id=1416353094970642464): add it to a server or an account
+- [Saver for reMarkable](https://github.com/Saver-app/saver-remarkable): source code and advanced setup
+
+## Community
+
+- [Discord community](https://discord.com/invite/f7BGpQFSeF): questions and chat with the team
+- [r/SaverApp](https://www.reddit.com/r/SaverApp/): tips, questions, and announcements
+- [Feedback and roadmap](https://saverapp.canny.io): feature requests and what is planned
+- [YouTube](https://www.youtube.com/@saverapp): tutorials

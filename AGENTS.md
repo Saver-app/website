@@ -124,6 +124,11 @@ Guidance for agentic coding assistants working in this repository.
 - If a feature truly needs runtime behavior, isolate it behind a client component.
 - Keep browser-only logic in hooks/providers/components marked with `"use client"`.
 
+## llms.txt
+- `public/llms.txt` is the site's summary for AI assistants (format: llmstxt.org). Every page points to it with `<link rel="describedby">` in `app/(main)/layout.tsx`.
+- It repeats platforms, features, pricing, and privacy facts in its own words. When one of them changes on the site or in the docs, change it there too and update its "Last reviewed" month. `tests/seo.spec.ts` fails when its plan prices or limits differ from the home page.
+- Keep it factual: only what the site, the docs, or the store listings say. No claims about unreleased features.
+
 ## Git and Change Hygiene
 - Do not revert or reformat unrelated files.
 - Keep pull requests focused on one concern.
