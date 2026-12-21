@@ -29,12 +29,17 @@ import { ThemeProvider } from "@/providers/theme_provider";
 import { Section } from "@/components/section/section";
 import { MultiColumnFooter } from "@/components/multi_column_footer/multi_column_footer";
 import { createPageMetadata } from "@/lib/site_metadata";
+import { TOPICS } from "@/lib/topics";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
   ...createPageMetadata({
-    title: "Saver: Tasks, Bookmarks, and Habits in One Place",
+    /*
+      "Saver" alone is a common word, so people look for "saver app", and those
+      who do not know the name look for a "to-do list and habit tracker".
+    */
+    title: "Saver App: To-Do List, Habit Tracker & Bookmarks",
     /*
       Kept under about 155 characters, which is where a search result cuts a
       description off, and written with the words people search an app like
@@ -153,6 +158,16 @@ export default function RootLayout({
                     { label: "Release Notes", href: "/release-notes" },
                   ]}
                 />
+                <MultiColumnFooter.Column
+                  title="Features"
+                  links={[
+                    { label: "To-Do List", href: TOPICS.toDoList.path },
+                    { label: "Bookmark Manager", href: TOPICS.bookmarkManager.path },
+                    { label: "Habit Tracker", href: TOPICS.habitTracker.path },
+                    { label: "Discord Bot", href: TOPICS.discordBot.path },
+                    { label: "reMarkable", href: TOPICS.remarkable.path },
+                  ]}
+                />
                 <MultiColumnFooter.Stack>
                   <MultiColumnFooter.Column
                     title="Support"
@@ -162,6 +177,18 @@ export default function RootLayout({
                     ]}
                   />
                   <MultiColumnFooter.Column
+                    title="Legal"
+                    links={[
+                      { label: "Privacy Policy", href: "/privacy" },
+                      { label: "Terms of Service", href: "/terms" },
+                      { label: "Refunds & Withdrawal", href: "/return-policy" },
+                      { label: "Personal Data Request", href: "/data-request" },
+                      { label: "Legal Notice", href: "/impressum" },
+                    ]}
+                  />
+                </MultiColumnFooter.Stack>
+                <MultiColumnFooter.Stack>
+                  <MultiColumnFooter.Column
                     title="Community"
                     links={[
                       { label: "Discord", href: DISCORD_INVITE_URL, external: true },
@@ -169,26 +196,16 @@ export default function RootLayout({
                       { label: "Reddit", href: REDDIT_URL, external: true },
                     ]}
                   />
+                  <MultiColumnFooter.Column
+                    title="Follow Us"
+                    links={[
+                      { label: "GitHub", href: GITHUB_URL, external: true },
+                      { label: "YouTube", href: YOUTUBE_URL, external: true },
+                      { label: "Instagram", href: INSTAGRAM_URL, external: true },
+                      { label: "Twitter", href: X_URL, external: true },
+                    ]}
+                  />
                 </MultiColumnFooter.Stack>
-                <MultiColumnFooter.Column
-                  title="Legal"
-                  links={[
-                    { label: "Privacy Policy", href: "/privacy" },
-                    { label: "Terms of Service", href: "/terms" },
-                    { label: "Refunds & Withdrawal", href: "/return-policy" },
-                    { label: "Personal Data Request", href: "/data-request" },
-                    { label: "Legal Notice", href: "/impressum" },
-                  ]}
-                />
-                <MultiColumnFooter.Column
-                  title="Follow Us"
-                  links={[
-                    { label: "GitHub", href: GITHUB_URL, external: true },
-                    { label: "YouTube", href: YOUTUBE_URL, external: true },
-                    { label: "Instagram", href: INSTAGRAM_URL, external: true },
-                    { label: "Twitter", href: X_URL, external: true },
-                  ]}
-                />
               </MultiColumnFooter>
             </>
           )}

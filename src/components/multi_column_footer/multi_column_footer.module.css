@@ -70,7 +70,7 @@
   one row: the columns were squeezed until "Personal Data Request" broke over
   three lines. The brand goes above and the columns share the full width.
 */
-@container root (768px <= width < 960px) {
+@container root (768px <= width < 1040px) {
   .main {
     flex-direction: column;
     gap: 40px;

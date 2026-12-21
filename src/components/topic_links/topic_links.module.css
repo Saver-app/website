@@ -1,0 +1,82 @@
+.topicLinks {
+  width: 100%;
+  border-top: 1px solid var(--border-strong);
+}
+
+.topicLinks li {
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 190px) minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 18px 0;
+}
+
+/* The same arrow the platform list uses, with empty alt text. */
+.link::after {
+  content: "→";
+  content: "→" / "";
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  transition: transform var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .link:hover::after {
+    color: var(--color-text-primary);
+    transform: translateX(3px);
+  }
+}
+
+.link:focus-visible {
+  outline-offset: 4px;
+}
+
+/* The app icon in miniature, the tile every section of the site uses. */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--icon-tile);
+  color: var(--color-accent-gold);
+}
+
+.link h3 {
+  font-family: var(--font-heavy);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.link p {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@container root (width < 768px) {
+  .link {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    padding: 15px 0;
+  }
+
+  /* Tile and arrow stay beside the name; the summary hangs under it. */
+  .link p {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .link::after {
+    grid-row: 1;
+    grid-column: 3;
+  }
+}

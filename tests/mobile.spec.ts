@@ -4,6 +4,11 @@ import type { Page } from "@playwright/test";
 const PAGES = [
   "/",
   "/download",
+  "/to-do-list",
+  "/bookmark-manager",
+  "/habit-tracker",
+  "/discord-bot",
+  "/remarkable",
   "/support",
   "/privacy",
   "/terms",

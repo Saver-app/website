@@ -82,6 +82,13 @@ export const MATERIAL_SYMBOLS = [
   "favorite",
   "menu",
   "close",
+  "folder",
+  "notifications",
+  "timer",
+  "calendar_month",
+  "forum",
+  "draw",
+  "qr_code",
 ] as const;
 
 /*

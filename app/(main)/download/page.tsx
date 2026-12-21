@@ -82,7 +82,7 @@ const otherWaysToUseSaver: readonly DownloadOption[] = [
 ];
 
 export const metadata = createPageMetadata({
-  title: "Download Saver for iPhone, Android, and the Web",
+  title: "Download the Saver App for iPhone, Android & Web",
   description:
     "Download Saver free for iPhone, iPad, and Android. Add the Safari or Chrome extension, open the web app, or connect the Discord bot and your reMarkable.",
   path: "/download",
@@ -123,7 +123,7 @@ function DownloadGrid({ options }: { options: readonly DownloadOption[] }) {
 export default function DownloadPage() {
   return (
     <Section
-      title="Download Saver for your devices"
+      title="Download the Saver app"
       subtitle="Download Saver on your phone or tablet to use it offline. Sign in on your other devices to open your synced spaces. You can also save links directly from your browser or Discord."
       headingLevel={1}
       headerLayout="editorial"

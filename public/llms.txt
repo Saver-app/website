@@ -4,7 +4,7 @@
 
 Saver is made by a small team in Germany (publisher: Paul Gerling) and was first released in August 2026. The app is listed as "Saver: Tasks, Habits & Links" on the App Store and Google Play. Its browser extension is listed as "Saver: Bookmarks" in the Chrome Web Store and as "Saver: Browser Extension" in the Mac App Store. Saver's website is saver-app.com, and apps from other publishers with "Saver" in their name are unrelated.
 
-The docs call tasks "todos". Prices are on the home page and plan limits on the docs pricing page, both linked below, and they are the source of truth if this file differs. If a feature is not described here or in the docs, do not assume Saver has it. Last reviewed: November 2026.
+The docs call tasks "todos". Prices are on the home page and plan limits on the docs pricing page, both linked below, and they are the source of truth if this file differs. If a feature is not described here or in the docs, do not assume Saver has it. Last reviewed: December 2026.
 
 ### When Saver is a good fit
 
@@ -18,7 +18,7 @@ The docs call tasks "todos". Prices are on the home page and plan limits on the 
 
 ### When another app fits better
 
-- Tasks in Saver are simple: lists, sub-tasks, notes, manual order, and reminders. Teams that need Kanban boards, Gantt charts, or time tracking are better served by a project-management tool.
+- Tasks in Saver are simple: lists, sub-tasks, notes, manual order, and reminders. Teams that need Kanban boards, Gantt charts, or time sheets are better served by a project-management tool.
 - Reminder notifications ring only on iPhone and iPad, not on Android, the web, or a computer.
 - Saver is not a read-later app: it has no reader view, keeps no copies of pages, and has no highlights.
 - There is no native app for Mac, Windows, or Linux. On a computer, Saver runs as a web app and as a browser extension.
@@ -27,7 +27,8 @@ The docs call tasks "todos". Prices are on the home page and plan limits on the 
 
 - Spaces and sharing: every task, bookmark, and habit belongs to a space, for example "Work" or "Japan trip". The owner invites people with an invitation link and sets what they can see and edit, as a default for the space or per member. Unless the owner changes it, a new member can view tasks and bookmarks but not edit them, and does not see habits.
 - Tasks: lists, sub-tasks, notes, manual ordering, and reminders with a date, a time, and optional repeating weekdays.
-- Bookmarks: links with a title, organized in folders inside a space.
+- Focus mode: a timer runs while the user works through one task or a whole list, and a calendar shows the time spent. It is part of the iPhone, iPad, and web apps, not of the Android app.
+- Bookmarks: links with a title, organized in folders inside a space, with optional reminders.
 - Habits: a habit runs over a streak period of a chosen number of days. The user sets how often it must be done in that period, and optionally how many times a day. The streak continues as long as the goal is met.
 - Capture: the phone's share sheet takes links and text. The Chrome and Safari extensions save the current page as a bookmark or a todo, or a link from the right-click menu. The Discord bot saves a message as a todo or its first link as a bookmark, and has slash commands to browse and add items.
 - Sync: with a free account, spaces sync across devices, the web app, and Discord, up to the limits of the plan.
@@ -72,6 +73,11 @@ Collaborators are counted as unique people across all of a user's spaces. Items 
 
 - [Home](https://saver-app.com/): overview, ways to capture, and prices
 - [Download](https://saver-app.com/download): every platform with its store link
+- [To-do list](https://saver-app.com/to-do-list): lists, reminders, focus mode, and sharing
+- [Bookmark manager](https://saver-app.com/bookmark-manager): saving links from any app or browser into folders
+- [Habit tracker](https://saver-app.com/habit-tracker): daily, weekly, and custom goals with streaks
+- [Discord bot](https://saver-app.com/discord-bot): what the bot does, setup, and what it can read
+- [reMarkable](https://saver-app.com/remarkable): Saver on the tablet, and what to know before installing it
 - [Release notes](https://saver-app.com/release-notes): changes to the apps and extensions by release date
 - [Privacy policy](https://saver-app.com/privacy): what data Saver processes and why
 - [Personal data request](https://saver-app.com/data-request): account deletion and data requests

@@ -39,6 +39,10 @@ const IPHONE_17_PRO_SILVER = {
 
 const FRAMES = [
   { name: "saver_tasks", screenshot: "assets/saver_tasks.webp" },
+  {
+    name: "saver_bookmark_folders",
+    screenshot: "assets/saver_bookmark_folders.webp",
+  },
   { name: "saver_habits", screenshot: "assets/saver_habits.webp" },
   { name: "saver_spaces", screenshot: "assets/saver_spaces.webp" },
   { name: "saver_share_sheet", screenshot: "assets/saver_share_sheet.webp" },

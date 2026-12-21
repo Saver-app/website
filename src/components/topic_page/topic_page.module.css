@@ -1,0 +1,299 @@
+.topicPage {
+  width: var(--content-width);
+  padding: 44px 0 72px;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.header h1 {
+  max-width: 620px;
+  font-family: var(--font-heavy);
+  font-size: clamp(36px, 4.6cqw, 58px);
+  font-weight: 700;
+  letter-spacing: -0.038em;
+  line-height: 1.03;
+}
+
+.unbroken {
+  white-space: nowrap;
+}
+
+.intro {
+  max-width: 500px;
+  margin-top: 22px;
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.note {
+  margin-top: 14px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* The same soft field the home page sets its phones on. */
+.media {
+  position: relative;
+  display: flex;
+  min-height: 496px;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+  border-radius: var(--radius-xl);
+  background: var(--panel-soft);
+}
+
+.phone {
+  position: absolute;
+  bottom: -58px;
+  left: calc(50% - 125px);
+  width: 250px;
+  height: 512px;
+}
+
+.card {
+  width: 100%;
+  margin: 28px;
+  padding: 26px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--panel-card);
+}
+
+.card section + section {
+  margin-top: 26px;
+}
+
+.card h2 {
+  font-family: var(--font-heavy);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.card dl {
+  margin-top: 8px;
+}
+
+.card dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  gap: 2px 18px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.card dl > div:first-child {
+  border-top: 0;
+}
+
+.card dt {
+  font-weight: 600;
+}
+
+/* A command to type has the line to itself, so it does not break in two. */
+.card dt:only-child {
+  grid-column: 1 / -1;
+  white-space: nowrap;
+}
+
+.card dd {
+  color: var(--color-text-secondary);
+}
+
+.card code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 13px;
+}
+
+/* The heading stands beside its content, the way the download page does it. */
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  gap: 0 48px;
+  margin-top: 104px;
+}
+
+.block > h2 {
+  padding-top: 18px;
+  font-family: var(--font-heavy);
+  font-size: clamp(26px, 2.7cqw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.facts,
+.notes {
+  width: 100%;
+  border-top: 1px solid var(--border-strong);
+}
+
+.facts > li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 210px) minmax(0, 1fr);
+  gap: 4px 14px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--icon-tile);
+  color: var(--color-accent-gold);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.facts h3,
+.notes h3 {
+  font-family: var(--font-heavy);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.facts p,
+.notes p {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.notes > li {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.notes p {
+  max-width: 620px;
+  margin-top: 7px;
+}
+
+.notes a {
+  color: var(--color-text-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@container root (width < 1100px) {
+  .card {
+    margin: 20px;
+    padding: 22px 24px;
+  }
+}
+
+@container root (width < 960px) {
+  .header {
+    gap: 36px;
+  }
+
+  .block {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 84px;
+  }
+
+  .block > h2 {
+    padding-top: 0;
+  }
+}
+
+/* Beside the title there is no room for two columns, so the text goes below. */
+@container root (768px <= width < 960px) {
+  .card dl > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container root (width < 768px) {
+  .topicPage {
+    padding: 24px 0 36px;
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .header h1 {
+    font-size: clamp(32px, 9.4cqw, 42px);
+  }
+
+  .intro {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 26px;
+  }
+
+  .actions a:link,
+  .actions a:visited {
+    min-height: 44px;
+    text-align: center;
+  }
+
+  .media {
+    min-height: 340px;
+  }
+
+  .phone {
+    bottom: -92px;
+    left: calc(50% - 98px);
+    width: 196px;
+    height: 401px;
+  }
+
+  .card {
+    margin: 10px;
+    padding: 20px 18px;
+  }
+
+  .block {
+    margin-top: 64px;
+    gap: 18px;
+  }
+
+  .facts > li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding: 15px 0;
+  }
+
+  /* Hangs under the title, clear of the tile. */
+  .facts p {
+    grid-column: 2;
+  }
+}

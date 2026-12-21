@@ -5,8 +5,9 @@ import { Icon } from "@/components/icon/icon";
 import { JsonLd } from "@/components/json_ld/json_ld";
 import { PlatformActionButton } from "@/components/platform_action_button/platform_action_button";
 import { Section } from "@/components/section/section";
+import { TopicLinks } from "@/components/topic_links/topic_links";
+import { TopicPage } from "@/components/topic_page/topic_page";
 import {
-  DISCORD_BOT_URL,
   DISCORD_INVITE_URL,
   MATERIAL_SYMBOLS,
   PATREON_URL,
@@ -14,6 +15,7 @@ import {
   WEB_APP_URL,
 } from "@/constants";
 import { HOME_STRUCTURED_DATA } from "@/lib/structured_data";
+import { TOPICS } from "@/lib/topics";
 import styles from "./page.module.css";
 
 import DiscordLogo from "@/public/app_view/discord_logo.svg";
@@ -140,14 +142,14 @@ const platforms: readonly Platform[] = [
     icon: "smart_toy",
     title: "Discord bot",
     description: "Runs in your server, for you and anyone you share a space with.",
-    href: DISCORD_BOT_URL,
+    href: TOPICS.discordBot.path,
   },
   {
     icon: "tablet_mac",
     title: "reMarkable",
     description:
       "Pair the tablet with your synced tasks and send reminders to your phone.",
-    href: "https://docs.saver-app.com/remarkable",
+    href: TOPICS.remarkable.path,
   },
 ] as const;
 
@@ -303,7 +305,7 @@ export default function Page() {
             </span>
           </>
         }
-        subtitle="Save from any app. Access it across your devices. Share spaces with others."
+        subtitle="Saver is a to-do list, bookmark manager, and habit tracker in one app. Save from anywhere and share spaces with others."
         action={
           <div className={styles.heroActionStack}>
             <div className={styles.heroActions}>
@@ -344,6 +346,19 @@ export default function Page() {
           </div>
         }
       />
+
+      {/*
+        Three rows of text rather than three feature phones: those argued
+        against the one-space idea the next section makes. This names what is
+        inside in the words people search for, and leads to the page on each.
+      */}
+      <div className={styles.band}>
+        <TopicPage.Block title="One app instead of three.">
+          <TopicLinks
+            topics={[TOPICS.toDoList, TOPICS.bookmarkManager, TOPICS.habitTracker]}
+          />
+        </TopicPage.Block>
+      </div>
 
       <section className={styles.spaceStory} aria-labelledby="spaces-title">
         <header className={styles.spaceStoryHeader}>

@@ -64,7 +64,7 @@ export const HOME_STRUCTURED_DATA = {
       name: SITE_NAME,
       alternateName: "Saver App",
       description:
-        "Saver keeps tasks, bookmarks, and habits together in shared spaces. Save from the share sheet, a browser extension, Discord, or a reMarkable tablet, use it offline without an account, and sync across iPhone, Android, and the web.",
+        "Saver is a to-do list, bookmark manager, and habit tracker in one app. Save from the share sheet, a browser extension, Discord, or a reMarkable tablet, share spaces with others, use it offline without an account, and sync across iPhone, Android, and the web.",
       url: HOME_URL,
       image: APP_ICON_URL,
       screenshot: `${SITE_URL}/assets/framed/saver_tasks_810w.webp`,

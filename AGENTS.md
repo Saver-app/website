@@ -40,7 +40,7 @@ Guidance for agentic coding assistants working in this repository.
 ### Tests
 - `npm run build && npm test` runs the Playwright suite in `tests/` against the static export in `out/` (served on port 4319 by `scripts/serve_static_export.mjs`).
 - `tests/mobile.spec.ts` covers phone widths: no sideways scrolling, the burger menu, anchor links, touch-target sizes, and the hero image.
-- `tests/seo.spec.ts` covers what a search engine reads: each page's title, description, and canonical URL, the home page's structured data, the sitemap, that icons add no words to a page's text, and that no two links on the home page share a text. A link to somewhere the home page already links to needs its own wording, in the navbar and footer too.
+- `tests/seo.spec.ts` covers what a search engine reads: each page's title, description, and canonical URL, the home page's structured data, the sitemap, the links to the topic pages, that icons add no words to a page's text, and that no two links on the home page share a text. A link to somewhere the home page already links to needs its own wording, in the navbar and footer too.
 - Single spec: `npx playwright test tests/mobile.spec.ts`; single test: `npx playwright test -g "menu opens"`; one engine: `--project=mobile-safari`.
 
 ### Single-Test Patterns (when tests are added)
@@ -123,6 +123,13 @@ Guidance for agentic coding assistants working in this repository.
 - Avoid introducing APIs that require Node.js runtime for exported routes.
 - If a feature truly needs runtime behavior, isolate it behind a client component.
 - Keep browser-only logic in hooks/providers/components marked with `"use client"`.
+
+## Topic Pages
+- `/to-do-list`, `/bookmark-manager`, `/habit-tracker`, `/discord-bot`, and `/remarkable` each answer one thing people search for. `src/lib/topics.ts` lists them, `src/components/topic_page` is their frame, and the words are in each `page.tsx`.
+- Write every page by hand and only add one that has something of its own to say. Search engines treat near-identical pages made from a template as spam.
+- Say what a feature needs or leaves out (only on iPhone, needs an account, resets the tablet). Plan limits are repeated in the answers, so change them there when they change on the home page.
+- A new page also goes into `app/sitemap.ts`, the footer in `app/(main)/layout.tsx`, `public/llms.txt`, and the page lists in `tests/`.
+- `app/sitemap.ts` holds the day each page's text last changed. Update it with the text, and leave it for anything else.
 
 ## llms.txt
 - `public/llms.txt` is the site's summary for AI assistants (format: llmstxt.org). Every page points to it with `<link rel="describedby">` in `app/(main)/layout.tsx`.

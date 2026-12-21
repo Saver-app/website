@@ -5,6 +5,11 @@ const SITE_URL = "https://saver-app.com";
 const PAGES = [
   "/",
   "/download",
+  "/to-do-list",
+  "/bookmark-manager",
+  "/habit-tracker",
+  "/discord-bot",
+  "/remarkable",
   "/support",
   "/privacy",
   "/terms",
@@ -15,6 +20,15 @@ const PAGES = [
   "/release-notes",
 ] as const;
 
+/* The pages about one part of Saver, as listed in src/lib/topics.ts. */
+const TOPIC_PAGES = [
+  "/to-do-list",
+  "/bookmark-manager",
+  "/habit-tracker",
+  "/discord-bot",
+  "/remarkable",
+] as const;
+
 /* A search result cuts a description off at about this length. */
 const MAX_DESCRIPTION_LENGTH = 160;
 
@@ -22,6 +36,7 @@ test("every page has its own title, a description, and a canonical URL", async (
   page,
 }) => {
   const titles = new Map<string, string>();
+  const descriptions = new Map<string, string>();
 
   for (const path of PAGES) {
     await page.goto(path);
@@ -34,6 +49,11 @@ test("every page has its own title, a description, and a canonical URL", async (
     const description = await page
       .locator('meta[name="description"]')
       .getAttribute("content");
+    expect(
+      descriptions.get(description ?? ""),
+      `${path} shares its description`,
+    ).toBeUndefined();
+    descriptions.set(description ?? "", path);
     expect(description?.length ?? 0, `${path} description`).toBeGreaterThan(40);
     expect(description?.length ?? 0, `${path} description`).toBeLessThanOrEqual(
       MAX_DESCRIPTION_LENGTH,
@@ -49,7 +69,7 @@ test("every page has its own title, a description, and a canonical URL", async (
 });
 
 test("icons add no words to the text of a page", async ({ page }) => {
-  for (const path of ["/", "/download"]) {
+  for (const path of ["/", "/download", ...TOPIC_PAGES]) {
     await page.goto(path);
 
     const icons = page.locator(".material-symbols-rounded");
@@ -114,6 +134,24 @@ test.describe("read without scripts, the way a crawler reads a page", () => {
   });
 });
 
+test("the home page and the other topic pages lead to each topic page", async ({
+  page,
+}) => {
+  for (const path of ["/", ...TOPIC_PAGES]) {
+    await page.goto(path);
+
+    for (const topic of TOPIC_PAGES) {
+      /* The footer links to all of them, so only the page itself counts. */
+      const links = page.locator(
+        `:is(section, article) a[href="${topic}"]`,
+      );
+      expect(await links.count(), `${topic} linked from ${path}`).toBe(
+        topic === path ? 0 : 1,
+      );
+    }
+  }
+});
+
 test("page 1 of the release notes points to the release notes page", async ({
   page,
 }) => {
@@ -129,9 +167,18 @@ test("the sitemap lists every page once", async ({ request }) => {
   const response = await request.get("/sitemap.xml");
   expect(response.ok()).toBe(true);
 
-  const urls = [...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(
+  const sitemap = await response.text();
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
     (match) => match[1],
   );
+
+  /* A date for every page, and none that has not come yet. */
+  const dates = [
+    ...sitemap.matchAll(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g),
+  ].map((match) => match[1]);
+  const today = new Date().toISOString().slice(0, 10);
+  expect(dates).toHaveLength(urls.length);
+  expect(dates.filter((date) => date > today)).toEqual([]);
 
   expect(new Set(urls).size).toBe(urls.length);
   expect(urls).not.toContain(`${SITE_URL}/release-notes/1`);
@@ -173,6 +220,24 @@ test("llms.txt is served, every page points to it, and it quotes the plans of th
   for (const plan of plans) {
     for (const figure of plan.match(/€?\d[\d.,]*\d|€?\d/g) ?? []) {
       expect(pricing, `"${figure}" in llms.txt`).toContain(figure);
+    }
+  }
+});
+
+test("the topic pages quote the plans of the home page", async ({ page }) => {
+  await page.goto("/");
+  const pricing = await page.locator("#pricing").innerText();
+
+  for (const path of TOPIC_PAGES) {
+    await page.goto(path);
+
+    /* The answer that links to the prices is the one that names the limits. */
+    const answers = await page
+      .locator('article p:has(a[href="/#pricing"])')
+      .allInnerTexts();
+
+    for (const figure of answers.join(" ").match(/\d[\d.,]*\d|\d/g) ?? []) {
+      expect(pricing, `"${figure}" on ${path}`).toContain(figure);
     }
   }
 });
