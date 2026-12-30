@@ -74,7 +74,7 @@ export function HeroImage({
         }
       >
         <Image
-          src="/app_view/iphone_shadow.png"
+          src="/app_view/iphone_shadow.webp"
           alt=""
           width={592}
           height={68}

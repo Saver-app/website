@@ -1,0 +1,149 @@
+.spaceBoard {
+  width: 100%;
+}
+
+.plans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    gap: 9px;
+    padding: 0 18px 0 16px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: var(--panel-soft);
+    color: var(--color-text-primary);
+    font-size: 17px;
+    font-weight: 650;
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  button[aria-selected="true"] {
+    background: var(--color-text-primary);
+    color: var(--color-fill-1);
+  }
+
+  /* Yellow on black, as on the icon tiles; on the light chip it would wash out. */
+  button[aria-selected="true"] > span:first-child {
+    color: var(--color-accent-gold);
+  }
+
+  button:focus-visible {
+    border-radius: var(--radius-pill);
+  }
+
+  @media (hover: hover) {
+    button[aria-selected="false"]:hover {
+      background: var(--panel-soft-deep);
+    }
+  }
+}
+
+@container root style(--color-scheme: dark) {
+  .plans button[aria-selected="true"] > span:first-child {
+    color: inherit;
+  }
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.2cqw, 28px);
+  margin-top: 18px;
+  padding: clamp(18px, 2.6cqw, 34px);
+  border-radius: 28px;
+  background: var(--panel-soft);
+}
+
+.column {
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 14px 4px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  h3 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  /* The arrow every link on the page carries, with empty alt text. */
+  h3 a::after {
+    content: "→";
+    content: "→" / "";
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    transition: transform var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    h3 a:hover::after {
+      color: var(--color-text-primary);
+      transform: translateX(3px);
+    }
+  }
+}
+
+.entries {
+  display: grid;
+  gap: 8px;
+  animation: settle 0.32s var(--ease-out);
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+@container root (width < 900px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  /*
+    One row that slides, reaching to both edges of the screen, so it is clear
+    that it goes on. The padding lines the first chip up with the heading.
+  */
+  .plans {
+    flex-wrap: nowrap;
+    margin-inline: calc((100% - 100cqw) / 2);
+    padding-inline: calc((100cqw - 100%) / 2);
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    button {
+      flex: none;
+    }
+  }
+
+  .plans::-webkit-scrollbar {
+    display: none;
+  }
+
+  .column h3 a {
+    min-height: 44px;
+  }
+
+  .column h3 {
+    margin: -10px 0 4px 4px;
+  }
+}
+
+@container root (width < 768px) {
+  .board {
+    padding: 16px 14px 14px;
+    border-radius: 24px;
+  }
+}

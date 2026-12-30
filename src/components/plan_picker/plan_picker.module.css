@@ -1,0 +1,234 @@
+.planPicker {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  min-height: 62px;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  gap: 0 12px;
+  align-items: center;
+  padding: 11px 18px;
+  border-radius: 18px;
+  background: var(--panel-soft);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  --choice-muted: var(--color-text-secondary);
+  --choice-dot: var(--color-accent-gold);
+}
+
+.choice input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  appearance: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--choice-muted);
+  cursor: inherit;
+  outline: none;
+}
+
+@media (hover: hover) {
+  .choice:hover {
+    background: var(--panel-soft-deep);
+  }
+}
+
+.choice:has(:checked) {
+  background: var(--color-text-primary);
+  color: var(--color-fill-1);
+
+  --choice-muted: color-mix(in srgb, var(--color-fill-1) 66%, transparent);
+}
+
+.choice input:checked {
+  box-shadow: inset 0 0 0 6px var(--choice-dot);
+}
+
+.choice:has(:focus-visible) {
+  outline: 2px solid var(--focus-ring, currentColor);
+  outline-offset: 2px;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.badge {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--color-accent-gold);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.price {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.price small {
+  color: var(--choice-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.price .pricePerYear {
+  display: block;
+}
+
+/*
+  All three lie on top of each other, so the block is as tall as the tallest and
+  nothing below it moves when somebody switches.
+*/
+.details {
+  display: grid;
+  border: 1px solid var(--border-hairline);
+  border-radius: 22px;
+}
+
+.plan {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 20px;
+  align-content: space-between;
+  padding: 26px 28px;
+  visibility: hidden;
+}
+
+.planPicker:has([value="free"]:checked) [data-plan="free"],
+.planPicker:has([value="plus"]:checked) [data-plan="plus"],
+.planPicker:has([value="pro"]:checked) [data-plan="pro"] {
+  visibility: visible;
+}
+
+/* The five numbers and the action share one grid. */
+.plan dl {
+  display: contents;
+}
+
+.plan dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.plan dt {
+  color: var(--color-text-secondary);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.plan dd {
+  margin: 0;
+  font-family: var(--font-heavy);
+  font-size: 46px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.action {
+  align-self: end;
+}
+
+.action p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.action a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: var(--color-accent-gold);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.action a:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .action a:hover {
+    filter: brightness(0.94);
+  }
+}
+
+/* The chosen plan turns into a light card here, where a yellow ring is lost. */
+@container root style(--color-scheme: dark) {
+  .choice {
+    --choice-dot: var(--on-accent);
+  }
+}
+
+@container root (width < 900px) {
+  .planPicker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container root (width < 768px) {
+  .plan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .plan dd {
+    font-size: 36px;
+  }
+
+  .action p {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+
+@container root (width < 360px) {
+  .choice {
+    gap: 0 9px;
+    padding-inline: 14px;
+  }
+
+  .name {
+    gap: 6px;
+  }
+}

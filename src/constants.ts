@@ -19,6 +19,7 @@ export const CHROME_EXTENSION_URL =
 export const DISCORD_BOT_URL =
   "https://discord.com/oauth2/authorize?client_id=1416353094970642464";
 export const WEB_APP_URL = "https://app.saver-app.com";
+export const DOCS_URL = "https://docs.saver-app.com";
 export const FEEDBACK_URL = "https://feedback.saver-app.com";
 export const TRANSLATE_URL = "https://translate.saver-app.com";
 export const DISCORD_INVITE_URL = "https://discord.com/invite/f7BGpQFSeF";
@@ -91,6 +92,15 @@ export const MATERIAL_SYMBOLS = [
   "forum",
   "draw",
   "qr_code",
+  "phone_iphone",
+  "android",
+  "explore",
+  "flight",
+  "home",
+  "school",
+  "sunny",
+  "bookmark",
+  "local_fire_department",
 ] as const;
 
 /*
@@ -138,5 +148,3 @@ export const COLORS: ColorScheme = {
 } as const;
 
 export const MAX_RELEASE_NOTES_PER_PAGE = 5;
-
-export const IS_WAITLIST_ENABLED = false;

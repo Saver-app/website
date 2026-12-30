@@ -18,9 +18,10 @@ export async function generateMetadata({
 
   return createPageMetadata({
     title: isFirstPage
-      ? "Release Notes | Saver"
-      : `Release Notes: Page ${page} | Saver`,
-    description: "See what is new, improved, and fixed in Saver.",
+      ? "Saver Release Notes: New Features and Fixes"
+      : `Saver Release Notes: Page ${page}`,
+    description:
+      "What is new, improved, and fixed in the Saver apps and browser extensions, sorted by release date.",
     /*
       Page 1 shows the same notes as /release-notes, so it names that page as
       the one to index instead of competing with it.

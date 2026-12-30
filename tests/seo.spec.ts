@@ -64,6 +64,7 @@ test("every page has its own title, a description, and a canonical URL", async (
       `${path} canonical`,
     ).toHaveAttribute("href", path === "/" ? SITE_URL : `${SITE_URL}${path}`);
 
+    await expect(page.locator("main"), `${path} main`).toHaveCount(1);
     expect(await page.locator("h1").count(), `${path} h1`).toBeGreaterThan(0);
   }
 });
@@ -112,6 +113,18 @@ test.describe("read without scripts, the way a crawler reads a page", () => {
     phone all three say the same. A crawler reads the HTML as it is served.
   */
   test.use({ javaScriptEnabled: false });
+
+  test("the home page says what Saver is in the words people search by", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    /* The navbar and the footer are on every page, so only the page counts. */
+    const text = (await page.locator("main").innerText()).toLowerCase();
+    for (const words of ["to-do list", "bookmark manager", "habit tracker"]) {
+      expect(text).toContain(words);
+    }
+  });
 
   test("no two links on the home page share a text", async ({ page }) => {
     await page.goto("/");
@@ -208,10 +221,11 @@ test("llms.txt is served, every page points to it, and it quotes the plans of th
 
   /*
     llms.txt repeats the plans in its own words, so a price or a limit that
-    changes on the home page has to change there too.
+    changes on the home page has to change there too. The home page shows one
+    plan at a time, so this reads the text of all three, shown or not.
   */
   await page.goto("/");
-  const pricing = await page.locator("#pricing").innerText();
+  const pricing = (await page.locator("#pricing").textContent()) ?? "";
   const plans = text
     .split("\n")
     .filter((line) => /^- (Free|Plus|Pro), €/.test(line));
@@ -226,7 +240,7 @@ test("llms.txt is served, every page points to it, and it quotes the plans of th
 
 test("the topic pages quote the plans of the home page", async ({ page }) => {
   await page.goto("/");
-  const pricing = await page.locator("#pricing").innerText();
+  const pricing = (await page.locator("#pricing").textContent()) ?? "";
 
   for (const path of TOPIC_PAGES) {
     await page.goto(path);

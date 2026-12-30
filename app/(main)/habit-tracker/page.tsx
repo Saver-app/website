@@ -11,7 +11,7 @@ import { TOPICS } from "@/lib/topics";
 export const metadata = createPageMetadata({
   title: "Flexible Habit Tracker App, Daily or Weekly | Saver",
   description:
-    "Track habits every day, a few times a week, or on 5 days out of 15. A flexible habit tracker next to your to-do list, free to use offline.",
+    "Track habits every day, a few times a week, or on 5 days out of 15. A flexible habit tracker with streak freezes, free to use offline.",
   path: TOPICS.habitTracker.path,
 }) satisfies Metadata;
 
@@ -98,6 +98,10 @@ export default function HabitTrackerPage() {
             {
               title: "What happens when I miss a day?",
               body: "Nothing, as long as you still reach your goal. With 5 days out of 15, you can skip ten and keep the streak.",
+            },
+            {
+              title: "Are there streak freezes?",
+              body: "Yes, for daily habits on iPhone and iPad. Every 7 days in a row earn one, you can hold two, and a missed day uses one instead of ending your streak.",
             },
             {
               title: "Is there a to-do list in the same app?",

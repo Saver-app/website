@@ -17,6 +17,11 @@ interface PlatformActionButtonProps {
     gives each its own, so no two links on that page share a text.
   */
   label?: string;
+  /*
+    Keeps `label` on a phone too, where the button otherwise names the phone.
+    For the navbar, whose compact bar has no room for "Download for iPhone".
+  */
+  keepLabel?: boolean;
 }
 
 type MobilePlatform = "android" | "ios" | null;
@@ -53,6 +58,7 @@ function detectClientEnvironment(): ClientEnvironment {
 export function PlatformActionButton({
   size = "small",
   label = "Get Saver",
+  keepLabel = false,
 }: PlatformActionButtonProps) {
   const [clientEnvironment, setClientEnvironment] =
     useState<ClientEnvironment>(DEFAULT_CLIENT_ENVIRONMENT);
@@ -69,8 +75,9 @@ export function PlatformActionButton({
             ? APP_STORE_DEEP_LINK
             : APP_STORE_URL
         }
-        label="Download for iPhone"
+        label={keepLabel ? label : "Download for iPhone"}
         size={size}
+        showAppleLogo={!keepLabel}
         openInNewTab={!clientEnvironment.isInstagram}
       />
     );
@@ -80,7 +87,7 @@ export function PlatformActionButton({
     return (
       <DownloadActionButton
         href={PLAY_STORE_URL}
-        label="Download for Android"
+        label={keepLabel ? label : "Download for Android"}
         size={size}
         showAppleLogo={false}
       />

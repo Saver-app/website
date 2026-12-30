@@ -27,12 +27,24 @@ const LOCK_PATH = path.join(ROOT, "scripts", "device_frames.lock.json");
 
 /* Keep in step with FRAME_WIDTHS in device_screenshot.tsx. */
 const OUTPUT_WIDTHS = [360, 540, 810];
-const WEBP_OPTIONS = { quality: 82, alphaQuality: 100, effort: 6 };
+/* AVIF is about 40 % smaller. WebP is there for browsers that cannot read it. */
+const OUTPUT_FORMATS = {
+  avif: { quality: 60, effort: 6 },
+  webp: { quality: 82, alphaQuality: 100, effort: 6 },
+};
 
 /* Same values as "iPhone 17 Pro Silver" in device_bezel_configuration_map.ts. */
 const IPHONE_17_PRO_SILVER = {
   src: "app_view/bezels/iphone_17_pro/silver_portrait.webp",
   maskSrc: "app_view/bezels/iphone_17_pro/mask.png",
+  horizontalOffset: 72,
+  verticalOffset: 69,
+};
+
+/* Same values as "iPhone 17 Black", for the phone that sits on a dark panel. */
+const IPHONE_17_BLACK = {
+  src: "app_view/bezels/iphone_17/black_portrait.png",
+  maskSrc: "app_view/bezels/iphone_17/mask.png",
   horizontalOffset: 72,
   verticalOffset: 69,
 };
@@ -50,17 +62,26 @@ const FRAMES = [
     name: "saver_share_extension",
     screenshot: "assets/saver_share_extension.webp",
   },
-].map((frame) => ({ ...frame, bezel: IPHONE_17_PRO_SILVER }));
+  {
+    name: "saver_list_dark",
+    screenshot: "assets/saver_list_dark.webp",
+    bezel: IPHONE_17_BLACK,
+  },
+].map((frame) => ({ bezel: IPHONE_17_PRO_SILVER, ...frame }));
 
 const onlyIfStale = process.argv.includes("--if-stale");
 
-function outputPath(name, width) {
-  return path.join(OUTPUT_DIRECTORY, `${name}_${width}w.webp`);
+function outputPath(name, width, format) {
+  return path.join(OUTPUT_DIRECTORY, `${name}_${width}w.${format}`);
 }
 
 function allOutputsExist() {
   return FRAMES.every((frame) =>
-    OUTPUT_WIDTHS.every((width) => existsSync(outputPath(frame.name, width))),
+    OUTPUT_WIDTHS.every((width) =>
+      Object.keys(OUTPUT_FORMATS).every((format) =>
+        existsSync(outputPath(frame.name, width, format)),
+      ),
+    ),
   );
 }
 
@@ -68,7 +89,7 @@ function allOutputsExist() {
 async function readInputDigest() {
   const hash = createHash("sha256");
 
-  hash.update(JSON.stringify({ OUTPUT_WIDTHS, WEBP_OPTIONS, FRAMES }));
+  hash.update(JSON.stringify({ OUTPUT_WIDTHS, OUTPUT_FORMATS, FRAMES }));
 
   const inputFiles = new Set();
   for (const frame of FRAMES) {
@@ -144,15 +165,17 @@ async function generate() {
     const composed = await composeFrame(sharp, frame);
 
     for (const width of OUTPUT_WIDTHS) {
-      const target = outputPath(frame.name, width);
-      const { size } = await sharp(composed)
-        .resize({ width })
-        .webp(WEBP_OPTIONS)
-        .toFile(target);
+      for (const [format, options] of Object.entries(OUTPUT_FORMATS)) {
+        const target = outputPath(frame.name, width, format);
+        const { size } = await sharp(composed)
+          .resize({ width })
+          .toFormat(format, options)
+          .toFile(target);
 
-      console.log(
-        `${path.relative(ROOT, target)}  ${(size / 1024).toFixed(1)} kB`,
-      );
+        console.log(
+          `${path.relative(ROOT, target)}  ${(size / 1024).toFixed(1)} kB`,
+        );
+      }
     }
   }
 }

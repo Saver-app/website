@@ -17,24 +17,11 @@
   color: var(--color-accent-gold);
 }
 
-.heroActionStack {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
 .heroActions {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
-}
-
-.heroNote {
-  margin-top: 14px;
-  color: rgb(255 255 255 / 0.56);
-  font-size: 13px;
-  line-height: 1.4;
 }
 
 .desktopOnlyAction {
@@ -43,15 +30,6 @@
 
 .mobileOnlyAction {
   display: none;
-}
-
-/*
-  The hero owns the phone's width, because its decorations are placed in
-  multiples of it. The slot only has to follow.
-*/
-.heroProductPreview {
-  width: var(--hero-phone-width, 260px);
-  height: calc(var(--hero-phone-width, 260px) * 2);
 }
 
 .heroActions > a:link,
@@ -84,171 +62,6 @@
   filter: brightness(0.9);
 }
 
-/* Capture */
-
-/*
-  Three feature phones used to sit here, one per content type, which argued
-  against the one-space idea by showing tasks, bookmarks and habits as three
-  separate products side by side. The slot now carries the half of the promise
-  the page never stated: many ways in, one destination.
-
-  The rows are a two-column definition list on purpose. The panel above already
-  stacks heading-over-paragraph and the platform columns below do the same, so
-  a third variant of that molecule would make the page read as one template
-  repeated.
-*/
-.captureGrid {
-  display: grid;
-  width: 100%;
-  grid-template-columns: minmax(0, 1fr) minmax(272px, 0.52fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.captureColumn {
-  min-width: 0;
-}
-
-.captureRoutes {
-  min-width: 0;
-  margin: 0;
-  border-top: 1px solid var(--border-hairline);
-}
-
-.captureRoute {
-  display: grid;
-  grid-template-columns: minmax(0, 206px) minmax(0, 1fr);
-  gap: 6px 28px;
-  align-items: center;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--border-hairline);
-}
-
-.captureRoute dt {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-heavy);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-
-/*
-  The app icon in miniature: a yellow glyph on a black tile, shared with
-  .spaceNoteIcon and .platformIcon. It replaces a generic white bordered tile,
-  and it is how the brand yellow reaches the light sections without becoming a
-  background.
-*/
-.captureRouteIcon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--icon-tile);
-  color: var(--color-accent-gold);
-}
-
-.captureRoute dd {
-  margin: 0;
-  color: var(--color-text-secondary);
-  font-size: 15px;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-/* One quiet row instead of two more full-weight ones. */
-.captureAlso {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  margin-top: 18px;
-}
-
-.captureAlsoLabel {
-  color: var(--color-text-secondary);
-  font-size: 13px;
-  letter-spacing: 0.01em;
-}
-
-.captureAlsoItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 13px;
-}
-
-.captureAlsoIcon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  color: var(--color-text-secondary);
-}
-
-.captureAlsoItem strong {
-  font-weight: 700;
-}
-
-.captureAlsoItem > span:last-child {
-  color: var(--color-text-secondary);
-}
-
-.captureNote {
-  max-width: 500px;
-  margin-top: 26px;
-  color: var(--color-text-secondary);
-  font-size: 14px;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-/*
-  Mirrors the spaces panel deliberately: media on the right instead of the
-  left, so the two product shots read as a pair rather than as the same layout
-  twice. This field sits on the white page rather than on a panel, so it takes
-  the lighter of the two greys and ends up about as present as the other one.
-*/
-.captureMedia {
-  position: relative;
-  align-self: stretch;
-  min-width: 0;
-  min-height: 452px;
-  overflow: clip;
-  border-radius: var(--radius-xl);
-  background: var(--panel-soft);
-}
-
-.capturePhones {
-  position: absolute;
-  inset: 0;
-  width: min(100%, 440px);
-  margin: 0 auto;
-}
-
-.capturePhone {
-  position: absolute;
-  bottom: -40px;
-  width: 210px;
-  height: 430px;
-  transform-origin: bottom center;
-}
-
-.capturePhoneShare {
-  left: 12px;
-  transform: rotate(-2deg);
-}
-
-.capturePhoneSave {
-  right: 12px;
-  z-index: 2;
-  transform: translateY(16px) rotate(2deg);
-}
-
 /* Full-bleed panel bands */
 
 .band {
@@ -259,222 +72,13 @@
   scroll-margin-top: 100px;
 }
 
-/* Spaces workflow */
-
-.spaceStory {
-  width: var(--content-width);
-  margin: 88px auto 0;
-  padding: 52px 44px 44px;
-  overflow: clip;
-  border-radius: var(--panel-radius);
-  background: var(--panel-soft);
-}
-
-.spaceStoryHeader {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  margin: 0 0 36px;
-  gap: 0 40px;
-  text-align: left;
-}
-.spaceStoryHeader h2 {
-  grid-column: 1 / -1;
-}
-.spaceStoryHeader > p {
-  grid-column: 1;
-}
-.spaceStoryHeader .spaceLink {
-  grid-column: 2;
-  justify-self: end;
-  margin-top: 0;
-}
-
-.spaceStoryHeader h2 {
-  max-width: 680px;
-  font-family: var(--font-heavy);
-  font-size: clamp(32px, 3.4cqw, 42px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.spaceStoryHeader > p {
-  max-width: 560px;
-  margin-top: 16px;
-  color: var(--color-text-secondary);
-  font-size: 15px;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-
-.spaceLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 20px;
-  color: var(--color-text-primary);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: opacity var(--duration-fast) var(--ease-out);
-}
-
-.spaceLink span {
-  text-decoration: none;
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.spaceLink:hover {
-  opacity: 0.62;
-}
-
-.spaceLink:hover span {
-  transform: translateX(3px);
-}
-
-/*
-  Craft and Square both let the product shot be one large flush object with the
-  copy as plain text beside it. The image field is the deeper grey, one tone
-  down from the panel in the same family, so it frames the phones on a neutral
-  ground and the screenshots keep their own colours.
-*/
-.spaceGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(300px, 1fr);
-  gap: 44px;
-}
-.spaceStoryMedia {
-  position: relative;
-  min-width: 0;
-  min-height: 486px;
-  overflow: clip;
-  border-radius: var(--radius-xl);
-  background: var(--panel-soft-deep);
-}
-/*
-  One centred phone left the field wide open on both sides and ended well above
-  the panel edge. Two overlapping phones fill the same field, and the switcher
-  takes the inner edge so it sits next to the note it illustrates.
-*/
-.spaceStoryPhones {
-  position: absolute;
-  inset: 0;
-  width: min(100%, 418px);
-  margin: 0 auto;
-}
-.spaceStoryPhone {
-  position: absolute;
-  bottom: -52px;
-  transform-origin: bottom center;
-}
-.spaceStoryPhoneSwitcher {
-  right: 0;
-  z-index: 2;
-  width: 240px;
-  height: 492px;
-}
-.spaceStoryPhoneSpace {
-  left: 0;
-  width: 218px;
-  height: 447px;
-  transform: translateY(-38px) rotate(-2.5deg);
-}
-.spaceNotes {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  padding: 4px 0 8px;
-}
-.spaceNote + .spaceNote {
-  margin-top: 22px;
-  padding-top: 22px;
-  border-top: 1px solid var(--border-hairline);
-}
-.spaceNote h3 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-heavy);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.022em;
-  line-height: 1.15;
-}
-/* Same tile as .captureRouteIcon, so both sections speak one icon language. */
-.spaceNoteIcon {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--icon-tile);
-  color: var(--color-accent-gold);
-}
-/* Hangs the body under the title rather than under the tile. */
-.spaceNote > p,
-.spaceContents {
-  padding-left: 46px;
-}
-.spaceNote > p {
-  max-width: 462px;
-  margin-top: 9px;
-  color: var(--color-text-secondary);
-  font-size: 14px;
-  line-height: 1.55;
-  text-wrap: pretty;
-}
-/*
-  The row the screenshot is showing. It is the only card on the panel, lifted
-  to white, so it reads as the lead without a second colour.
-*/
-.spaceNoteLead {
-  margin: 0 -22px;
-  padding: 22px 22px 24px;
-  border-radius: var(--radius-lg);
-  background: var(--panel-card);
-}
-/* The lead note sets up the two below it, so it carries the larger type. */
-.spaceNoteLead h3 {
-  font-size: 25px;
-}
-.spaceNoteLead > p {
-  font-size: 15px;
-}
-/*
-  These were filled pills in a 2x2 grid, which repeated the icon-chip motif a
-  fourth time. Inline runs read as a sentence instead of another component.
-*/
-.spaceContents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-top: 18px;
-  list-style: none;
-}
-.spaceContents li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.spaceContents li > span:first-child {
-  flex: none;
-  color: var(--color-text-secondary);
-}
-
 /* Shared editorial section header */
 
 .editorialHeader {
   width: 100%;
   max-width: 720px;
   align-self: flex-start;
-  margin: 0 0 64px;
+  margin: 0 0 36px;
   padding: 0;
   text-align: left;
 }
@@ -497,335 +101,160 @@
   text-wrap: pretty;
 }
 
-/*
-  Sits in a column rather than across the section, so it needs less air beneath
-  it than a header with the full grid below it.
-*/
+/* The chips below belong to this heading, so they sit close to it. */
+.spacesHeader {
+  margin-bottom: 26px;
+}
+
+.spacesHeader h2 {
+  max-width: 16ch;
+}
+
+/* Capture: the heading on the left, the promise beside its last line. */
 .captureHeader {
-  margin-bottom: 48px;
-}
-
-/* Platforms */
-
-/*
-  Five platforms, five columns, the way OpenPhone lists its downloads: one row
-  with nothing left over. In three columns the last two sat under an empty
-  slot. Each column hangs from a rule instead of sitting in a card, which is
-  enough to make five short blocks read as one set.
-*/
-.platformList {
-  width: 100%;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 40px 28px;
-  list-style: none;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px 40px;
+  align-items: end;
+  margin-bottom: 34px;
 }
 
-.platformItem {
-  display: flex;
-  flex-direction: column;
+.captureHeader h2,
+.devicesHeader h2 {
+  font-family: var(--font-heavy);
+  font-size: clamp(34px, 4cqw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
 }
 
-.platformLink {
+.captureHeader h2 {
+  max-width: 16ch;
+}
+
+.captureHeader p {
+  color: var(--color-text-secondary);
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Devices: seven links in one row, each the way in on that device. */
+.devicesHeader {
+  margin-bottom: 34px;
+  text-align: center;
+}
+
+.devices {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.devices a {
   display: flex;
   height: 100%;
   flex-direction: column;
-  padding-top: 22px;
-  border-top: 1px solid var(--border-strong);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color var(--duration) var(--ease-out);
+  align-items: center;
+  gap: 13px;
+  padding: 22px 6px 20px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.platformLink:hover {
-  border-top-color: var(--color-text-primary);
+.devices a:active {
+  background: var(--panel-soft);
 }
 
-.platformLink:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 6px;
+@media (hover: hover) {
+  .devices a:hover {
+    background: var(--panel-soft);
+  }
 }
 
-.platformIcon {
+/*
+  The app icon in miniature: a yellow glyph on a black tile, shared with the
+  navbar's panel. It is how the brand yellow reaches the light sections without
+  becoming a background.
+*/
+.deviceIcon {
   display: flex;
-  align-self: flex-start;
+  width: 58px;
+  height: 58px;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  border-radius: 16px;
   background: var(--icon-tile);
   color: var(--color-accent-gold);
 }
 
-.platformCopy h3 {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin-top: 20px;
-  font-family: var(--font-heavy);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-/*
-  The same arrow the "What is a space?" link uses, so a column reads as a link.
-  The second declaration gives it empty alt text, so it is not read out.
-*/
-.platformCopy h3::after {
-  content: "→";
-  content: "→" / "";
-  color: var(--color-text-secondary);
-  font-weight: 500;
-  transition: transform var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.platformLink:hover .platformCopy h3::after {
-  color: var(--color-text-primary);
-  transform: translateX(3px);
-}
-
-.platformCopy p {
-  margin-top: 8px;
-  color: var(--color-text-secondary);
-  font-size: 14px;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.mobilePlatformNote {
-  display: none;
-}
-
-/* Pricing */
-
-.pricing {
-  --feature-bg: var(--surface-dark);
-  --feature-text: var(--surface-dark-text);
-  --feature-muted: var(--surface-dark-muted);
-  --feature-hairline: rgb(255 255 255 / 0.16);
-  --feature-action-bg: var(--color-accent-gold);
-  --feature-action-text: var(--on-accent);
-  --feature-focus-ring: var(--color-accent-gold);
-  --feature-tick: var(--color-accent-gold);
-
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  align-items: start;
-}
-
-.plan {
-  display: flex;
-  flex-direction: column;
-  padding: 32px 28px 30px;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  background: var(--panel-card);
-}
-
-.featuredPlan {
-  border-color: transparent;
-  background: var(--feature-bg);
-  color: var(--feature-text);
-
-  --focus-ring: var(--feature-focus-ring);
-}
-
-.planName {
-  display: flex;
-  min-height: 30px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.planName h3 {
-  font-family: var(--font-heavy);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1;
-}
-
-/* A small flat label in the brand yellow rather than another outlined pill. */
-.planName span {
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: var(--color-accent-gold);
-  color: var(--on-accent);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.3;
-}
-
-.planDescription {
-  min-height: 44px;
-  margin-top: 14px;
-  color: var(--color-text-secondary);
-  font-size: 14px;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.featuredPlan .planDescription {
-  color: var(--feature-muted);
-}
-
-.planPrice {
-  min-height: 84px;
-  margin-top: 20px;
-}
-
-.planPrice p {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.planPrice strong {
-  font-family: var(--font-heavy);
-  font-size: 44px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1;
+/* Pricing: the picker, and one quiet line under it for what all plans share. */
+.pricingHeader {
+  max-width: none;
+  margin-bottom: 26px;
 }
 
-.planPrice span,
-.planPrice small {
-  color: var(--color-text-secondary);
-  font-size: 14px;
+.pricingHeader h2 {
+  max-width: none;
 }
 
-.featuredPlan .planPrice span,
-.featuredPlan .planPrice small {
-  color: var(--feature-muted);
-}
-
-.planPrice small {
-  display: block;
-  margin-top: 8px;
-  line-height: 1.3;
-}
-
-.planPrice .planSaving {
-  display: inline-flex;
-  margin-left: 7px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: var(--color-fill-3);
-  color: var(--color-text-primary);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.featuredPlan .planPrice .planSaving {
-  background: color-mix(in srgb, var(--feature-text) 14%, transparent);
-  color: var(--feature-text);
-}
-
-.planAction {
+.pricingFooter {
   display: flex;
-  min-height: 46px;
+  width: 100%;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  margin-top: 8px;
-  padding: 10px 18px;
-  border-radius: var(--radius-xs);
-  background: var(--color-accent-brand);
-  color: var(--color-text-accent-brand);
+  justify-content: space-between;
+  gap: 8px 30px;
+  margin-top: 20px;
+}
+
+.everyPlan,
+.everyPlan ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: var(--tracking-tight);
-  text-align: center;
-  transition: transform var(--duration-fast) var(--ease-out),
-    opacity var(--duration) var(--ease-out);
 }
 
-@media (hover: hover) {
-  .planAction:hover {
-    opacity: 0.86;
-  }
-}
-
-.planAction:active {
-  transform: scale(0.98);
-}
-
-.featuredPlan .planAction {
-  background: var(--feature-action-bg);
-  color: var(--feature-action-text);
-}
-
-.planDetails {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--border-hairline);
-}
-
-.featuredPlan .planDetails {
-  border-top-color: var(--feature-hairline);
-}
-
-.planFeatureIntro {
-  margin-bottom: 14px;
-  color: var(--color-text-primary);
-  font-size: 14px;
+.everyPlan h3 {
+  font-size: 15px;
   font-weight: 700;
-  line-height: 1.45;
+  letter-spacing: 0;
+  line-height: 1.4;
 }
 
-.featuredPlan .planFeatureIntro {
-  color: var(--feature-text);
-}
-
-.planDetails ul {
+.everyPlan li {
   display: flex;
-  flex-direction: column;
-  gap: 13px;
+  align-items: center;
+  gap: 7px;
   color: var(--color-text-secondary);
-  font-size: 14px;
-  line-height: 1.45;
-  list-style: none;
+  line-height: 1.4;
 }
 
-.featuredPlan .planDetails ul {
-  color: var(--feature-muted);
-}
-
-.planDetails li {
-  display: flex;
-  align-items: start;
-  gap: 10px;
-}
-
-/* A plain tick, as on Linear's and Notion's plan lists, not a filled badge. */
-.planDetails li > span:first-child {
-  flex: none;
-  margin-top: 1px;
+.everyPlan li > span:first-child {
   color: var(--color-text-primary);
-}
-
-.featuredPlan .planDetails li > span:first-child {
-  color: var(--feature-tick);
 }
 
 .billingNote {
-  width: 100%;
-  margin-top: 30px;
   color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.6;
-  text-align: center;
 }
 
 .billingNote a {
@@ -838,44 +267,56 @@
 /* Closing call to action */
 
 .closingBand {
-  margin-top: 120px;
+  margin-top: 84px;
 }
 
+/*
+  An even slope from top to bottom rather than a glow, and a phone in dark mode
+  that runs off the lower edge.
+*/
 .closingPanel {
   position: relative;
-  padding: 76px 64px;
-  border-radius: var(--panel-radius);
-  background: var(--surface-dark);
+  display: grid;
+  height: clamp(390px, 33cqw, 460px);
+  /* The phone is taller than the panel and must not stretch the row with it. */
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 30px;
+  padding: 0 clamp(26px, 5cqw, 72px);
+  overflow: clip;
+  border-radius: 32px;
+  background: linear-gradient(#212023, #0c0c0c 70%);
   color: var(--surface-dark-text);
-  text-align: left;
 
   --focus-ring: var(--color-accent-gold);
 }
 
-.closingPanel h2 {
-  max-width: 720px;
-  margin: 0;
-  font-family: var(--font-heavy);
-  font-size: clamp(38px, 4.8cqw, 60px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+.closingCopy {
+  align-self: center;
 }
 
-.closingBody {
-  max-width: 500px;
-  margin: 20px 0 0;
-  color: var(--surface-dark-muted);
-  font-size: 17px;
-  line-height: 1.55;
-  text-wrap: pretty;
+.closingPanel h2 {
+  font-family: var(--font-heavy);
+  font-size: clamp(34px, 4.6cqw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.034em;
+  line-height: 1.05;
 }
 
 .closingActions {
   display: flex;
   justify-content: flex-start;
   gap: 10px;
-  margin-top: 34px;
+  margin-top: 28px;
+}
+
+.closingPhone {
+  position: relative;
+  top: 56px;
+  right: 4%;
+  width: min(100%, 330px);
+  aspect-ratio: 1350 / 2760;
+  justify-self: end;
 }
 
 /* Same pair as the hero: yellow primary, quiet outlined secondary. */
@@ -905,161 +346,75 @@
 /* Community */
 
 /*
-  Sits directly under the closing panel as a quiet row of three, the same
-  way the footer lists them, so it reads as a coda rather than a new section.
+  Sits directly under the closing panel as a quiet row of three between two
+  rules, so it reads as a coda rather than a new section.
 */
-.communityCards {
+.community {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 40px;
-  list-style: none;
+  margin-top: 48px;
+  border-block: 1px solid var(--border-hairline);
 }
 
-.communityCard {
+.community li + li {
+  border-left: 1px solid var(--border-hairline);
+}
+
+.community a {
   display: flex;
   height: 100%;
-  flex-direction: column;
-  gap: 8px;
-  padding: 22px 24px;
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  background: var(--surface-muted);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color var(--duration) var(--ease-out),
-    background-color var(--duration) var(--ease-out);
+  align-items: center;
+  gap: 16px;
+  padding: 26px clamp(14px, 2cqw, 28px);
 }
 
-.communityCard:hover {
-  border-color: var(--border-strong);
-  background: var(--color-fill-3);
+.community li:first-child a {
+  padding-left: 4px;
 }
 
-.communityCard:focus-visible {
-  outline: 2px solid var(--color-text-primary);
-  outline-offset: 4px;
+.communityIcon {
+  display: flex;
+  flex: none;
 }
 
-.communityCard h3 {
-  font-family: var(--font-display);
-  font-size: 17px;
+.communityTitle {
+  display: block;
+  font-size: 20px;
   font-weight: 700;
-  letter-spacing: var(--tracking-tight);
-  line-height: 1.3;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-underline-offset: 4px;
 }
 
-.communityCard p {
+.communityDescription {
+  display: block;
   color: var(--color-text-secondary);
-  font-size: 15px;
-  line-height: 1.5;
-  text-wrap: pretty;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+@media (hover: hover) {
+  .community a:hover .communityTitle {
+    text-decoration: underline;
+  }
 }
 
 @container root style(--color-scheme: dark) {
-  /*
-    The featured plan inverts to a light card here, so its action goes back to
-    ink: the yellow button belongs on black, and on white it would wash out.
-  */
-  .pricing {
-    --feature-bg: #f4f4f5;
-    --feature-text: var(--on-accent);
-    --feature-muted: color-mix(in srgb, var(--on-accent) 64%, transparent);
-    --feature-hairline: color-mix(in srgb, var(--on-accent) 14%, transparent);
-    --feature-action-bg: var(--on-accent);
-    --feature-action-text: #ffffff;
-    --feature-focus-ring: var(--on-accent);
-    --feature-tick: var(--on-accent);
-  }
-
-  .featuredPlan .planDescription,
-  .featuredPlan .planPrice span,
-  .featuredPlan .planPrice small,
-  .featuredPlan .planDetails ul {
-    color: var(--feature-muted);
-  }
-}
-
-/*
-  Below five comfortable columns the list becomes three over two on a
-  six-track grid, so the second row still spans the full width.
-*/
-@container root (width < 1100px) {
-  .platformList {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .platformItem {
-    grid-column: span 2;
-  }
-
-  .platformItem:nth-child(n + 4) {
-    grid-column: span 3;
+  /* The page is near-black here, so the slope starts and ends a step lighter. */
+  .closingPanel {
+    background: linear-gradient(#2a2a2d, #161618 70%);
   }
 }
 
 @container root (width < 900px) {
-  .spaceStory {
-    padding: 46px 28px 30px;
+  .devices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
   }
 
-  .spaceGrid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  /* The field runs the full width once stacked, so the phones grow with it. */
-  .spaceStoryMedia {
-    min-height: 470px;
-  }
-
-  .spaceStoryPhones {
-    width: min(100%, 440px);
-  }
-
-  .spaceStoryPhone {
-    bottom: -48px;
-  }
-
-  .spaceStoryPhoneSwitcher {
-    width: 248px;
-    height: 508px;
-  }
-
-  .spaceStoryPhoneSpace {
-    width: 226px;
-    height: 463px;
-    transform: translateY(-36px) rotate(-2.5deg);
-  }
-
-  /* Full-width rows, so the body tracks the section intro instead of a column. */
-  .spaceNote > p {
-    max-width: 560px;
-  }
-
-  .spaceNoteLead {
-    margin: 0 -16px;
-    padding: 18px 16px 20px;
-  }
-
-  .captureGrid {
-    grid-template-columns: 1fr;
-    gap: 34px;
-  }
-
-  .captureMedia {
-    min-height: 396px;
-  }
-
-  .capturePhone {
-    bottom: -38px;
-    width: 188px;
-    height: 386px;
-  }
-
-  .pricing {
-    grid-template-columns: 1fr;
-    max-width: 480px;
+  .devices a {
+    padding: 14px 2px;
+    font-size: 15px;
   }
 }
 
@@ -1072,7 +427,6 @@
 }
 
 @container root (width < 768px) {
-  .heroActionStack,
   .heroActions {
     width: 100%;
   }
@@ -1100,13 +454,6 @@
     text-align: center;
   }
 
-  .heroNote {
-    margin-top: 10px;
-    color: rgb(255 255 255 / 0.6);
-    font-size: 13px;
-    line-height: 1.35;
-  }
-
   .heroActions .mobileOnlyAction > a:link,
   .heroActions .mobileOnlyAction > a:visited {
     color: var(--surface-dark-text);
@@ -1118,198 +465,62 @@
     width: var(--content-width);
   }
 
-  .spaceStory {
-    width: var(--content-width);
-    margin-top: 52px;
-    padding: 34px 18px 24px;
-    border-radius: 16px;
-  }
-
-  .spaceStoryHeader {
-    margin-bottom: 26px;
-    grid-template-columns: 1fr;
-  }
-
-  /*
-    A 44px target around a 21px line of text. The margins take back what the
-    extra height adds, so the link sits where it did.
-  */
-  .spaceStoryHeader .spaceLink {
-    grid-column: 1;
-    justify-self: start;
-    min-height: 44px;
-    margin-top: 5px;
-    margin-bottom: -11px;
-  }
-
-  .spaceStoryHeader h2 {
-    font-size: clamp(27px, 7.6cqw, 34px);
-  }
-
-  /* Body copy is not set smaller on a phone than on a desktop. */
-  .spaceStoryHeader > p {
-    font-size: 15px;
-  }
-
-  .spaceGrid {
-    gap: 26px;
-  }
-
-  .spaceStoryMedia {
-    min-height: 330px;
-  }
-
-  .spaceStoryPhones {
-    width: min(100%, 296px);
-  }
-
-  .spaceStoryPhone {
-    bottom: -36px;
-  }
-
-  .spaceStoryPhoneSwitcher {
-    width: 168px;
-    height: 345px;
-  }
-
-  .spaceStoryPhoneSpace {
-    width: 152px;
-    height: 312px;
-    transform: translateY(-26px) rotate(-2.5deg);
-  }
-
-  .captureRoute {
-    grid-template-columns: 1fr;
-    gap: 5px;
-    align-items: start;
-    padding: 15px 0;
-  }
-
-  .captureRoute dt {
-    font-size: 16px;
-  }
-
-  .captureRoute dd {
-    /* Keeps the description hanging under the title, clear of the icon tile. */
-    padding-left: 46px;
-    font-size: 15px;
-  }
-
-  .captureMedia {
-    min-height: 320px;
-  }
-
-  .capturePhone {
-    bottom: -28px;
-    width: 142px;
-    height: 291px;
-  }
-
-  .capturePhoneShare {
-    left: 10px;
-  }
-
-  .capturePhoneSave {
-    right: 10px;
-    transform: translateY(12px) rotate(2deg);
-  }
-
-  .spaceNoteLead h3 {
-    font-size: 22px;
-  }
-
-  /*
-    The panel's padding is 18px here, so the wider card's -16px margin left a
-    2px sliver of panel either side. This keeps a clear 8px frame and the
-    card's text still lines up with the notes below it.
-  */
-  .spaceNoteLead {
-    margin: 0 -10px;
-    padding: 18px 10px 20px;
-  }
-
   .editorialHeader {
-    margin-bottom: 36px;
+    margin-bottom: 26px;
   }
 
   .editorialHeader h2 {
     font-size: clamp(32px, 9.2cqw, 42px);
   }
 
-  .editorialHeader > p:last-child {
+  .spacesHeader {
+    margin-bottom: 20px;
   }
 
-  .platformList {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  .captureHeader {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 26px;
   }
 
-  .platformItem,
-  .platformItem:nth-child(n + 4) {
-    grid-column: auto;
+  .captureHeader h2 {
+    font-size: clamp(32px, 9.2cqw, 42px);
   }
 
-  /*
-    A bare stack of five reads as one long run, so each is contained on a
-    phone, and laid out as a row: tile on the left, copy beside it, the arrow
-    at the far edge. With the tile above the copy the five links took a screen
-    and a half.
-  */
-  .platformLink {
-    display: grid;
-    grid-template-columns: 38px minmax(0, 1fr);
-    gap: 6px 14px;
-    align-items: start;
-    padding: 16px;
-    border: 1px solid var(--border-hairline);
-    border-radius: var(--radius-sm);
-    background: var(--surface-muted);
+  .captureHeader p {
+    font-size: 17px;
   }
 
-  .platformCopy h3 {
-    justify-content: space-between;
-    margin-top: 0;
+  .devicesHeader {
+    margin-bottom: 24px;
   }
 
-  .platformCopy p {
-    margin-top: 5px;
+  /* Small enough to stay on one line, like the row it stands over. */
+  .devicesHeader h2 {
+    font-size: clamp(26px, 7.4cqw, 34px);
   }
 
-  .mobilePlatformNote {
-    display: block;
-    grid-column: 2;
-    color: var(--color-text-secondary);
-    font-size: 13px;
-    line-height: 1.4;
+  .pricingFooter,
+  .everyPlan,
+  .everyPlan ul {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  /* 12px back on each side for the copy; the card sits in a 16px gutter already. */
-  .plan {
-    padding: 26px 22px 24px;
-  }
-
-  .planDescription,
-  .planPrice {
-    min-height: auto;
-  }
-
-  /* The price block no longer has its desktop min-height to hold the button off. */
-  .planAction {
-    margin-top: 18px;
-  }
-
-  .billingNote {
-    width: 100%;
+  .pricingFooter {
+    gap: 14px;
   }
 
   .closingBand {
-    margin-top: 72px;
+    margin-top: 52px;
   }
 
   .closingPanel {
-    grid-template-columns: 1fr;
-    padding: 54px 24px;
-    border-radius: 18px;
+    height: auto;
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    padding: 44px 24px 0;
+    border-radius: 24px;
   }
 
   /* Same scale as the section headings; at 38px it outsized the page title. */
@@ -1320,6 +531,20 @@
   .closingActions {
     width: 100%;
     flex-direction: column;
+  }
+
+  .closingPhone {
+    top: 0;
+    right: 0;
+    width: 270px;
+    height: 262px;
+    aspect-ratio: auto;
+    justify-self: center;
+  }
+
+  /* The slot is only as tall as what shows; the phone keeps its own height. */
+  .closingPhone > * {
+    height: 552px;
   }
 
   .closingActions > a:link,
@@ -1339,14 +564,19 @@
     box-shadow: 0 0 0 1px var(--surface-dark-hairline);
   }
 
-  .communityCards {
-    grid-template-columns: 1fr;
-    gap: 10px;
-    margin-bottom: 24px;
+  .community {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 32px;
   }
 
-  .communityCard {
-    padding: 18px 20px;
+  .community li + li {
+    border-top: 1px solid var(--border-hairline);
+    border-left: none;
+  }
+
+  .community a,
+  .community li:first-child a {
+    padding: 18px 0;
   }
 }
 
@@ -1362,38 +592,5 @@
   .closingActions > a:visited {
     width: 100%;
     text-align: center;
-  }
-
-  .platformList,
-  .pricing {
-    width: 100%;
-  }
-
-  /*
-    Four in a line do not fit here, and three over one left "Habits" on its
-    own. Two pairs read as a set.
-  */
-  .spaceContents {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    gap: 10px 28px;
-  }
-}
-
-/*
-  On the narrowest phones the two phones kept their size while the field
-  shrank, so one covered nearly half of the other. Scaled down together they
-  overlap about as much as they do at 375px.
-*/
-@container root (width < 360px) {
-  .spaceStoryPhoneSwitcher {
-    width: 146px;
-    height: 300px;
-  }
-
-  .spaceStoryPhoneSpace {
-    width: 132px;
-    height: 271px;
-    transform: translateY(-22px) rotate(-2.5deg);
   }
 }

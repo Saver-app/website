@@ -13,8 +13,9 @@
   scroll-margin-top: 100px;
 }
 
+/* With the padding either side this leaves 120px between stacked sections. */
 .section + .section {
-  margin-top: 96px;
+  margin-top: 12px;
 }
 
 .header {
@@ -82,13 +83,9 @@
     padding-bottom: min(var(--section-padding-bottom, 20px), 52px);
   }
 
-  /*
-    With the padding either side this leaves 108px between stacked sections,
-    about twice the gap under the panels, which is the ratio the desktop has.
-    At 60px the same gaps came to 132px against 52px.
-  */
+  /* 72px between stacked sections, a little more than under the panels. */
   .section + .section {
-    margin-top: 36px;
+    margin-top: 0;
   }
 
   .header {

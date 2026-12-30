@@ -5,7 +5,7 @@ import styles from "./support.module.css";
 
 export default function SupportPage() {
   return (
-    <main className={styles.main}>
+    <div className={styles.main}>
       <Section paddingTop={64} paddingBottom={140}>
         <div className={styles.intro}>
           <h1>Contact Saver Support</h1>
@@ -24,6 +24,6 @@ export default function SupportPage() {
 
         <ContactForm />
       </Section>
-    </main>
+    </div>
   );
 }

@@ -8,8 +8,9 @@ import {
 import { createPageMetadata } from "@/lib/site_metadata";
 
 export const metadata = createPageMetadata({
-  title: "Release Notes | Saver",
-  description: "See what is new, improved, and fixed in Saver.",
+  title: "Saver Release Notes: New Features and Fixes",
+  description: 
+    "What is new, improved, and fixed in the Saver apps and browser extensions, sorted by release date.",
   path: "/release-notes",
 });
 

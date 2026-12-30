@@ -18,6 +18,7 @@
     "take-og-snapshot": "node ./scripts/take_og_snapshot.mjs",
     "generate-favicon": "node ./scripts/generate_favicon.mjs",
     "generate-device-frames": "node ./scripts/generate_device_frames.mjs",
+    "generate-icon-font": "node ./scripts/generate_icon_font.mjs",
     "app-view": "node ./bin/app-view.mjs"
   },
   "repository": {

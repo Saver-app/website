@@ -15,19 +15,19 @@ export const dynamic = "force-static";
   change it together with a page's text and leave it alone for anything else.
 */
 const PUBLIC_ROUTES = [
-  { path: "", lastModified: "2026-12-21" },
+  { path: "", lastModified: "2026-12-30" },
   { path: "/download", lastModified: "2026-12-21" },
   { path: TOPICS.toDoList.path, lastModified: "2026-12-21" },
   { path: TOPICS.bookmarkManager.path, lastModified: "2026-12-21" },
-  { path: TOPICS.habitTracker.path, lastModified: "2026-12-21" },
+  { path: TOPICS.habitTracker.path, lastModified: "2026-12-30" },
   { path: TOPICS.discordBot.path, lastModified: "2026-12-21" },
   { path: TOPICS.remarkable.path, lastModified: "2026-12-21" },
-  { path: "/support", lastModified: "2026-11-19" },
-  { path: "/privacy", lastModified: "2026-11-19" },
-  { path: "/terms", lastModified: "2026-11-19" },
+  { path: "/support", lastModified: "2026-11-21" },
+  { path: "/privacy", lastModified: "2026-12-30" },
+  { path: "/terms", lastModified: "2026-12-24" },
   { path: "/return-policy", lastModified: "2026-11-19" },
-  { path: "/data-request", lastModified: "2026-09-02" },
-  { path: "/impressum", lastModified: "2026-11-19" },
+  { path: "/data-request", lastModified: "2026-12-24" },
+  { path: "/impressum", lastModified: "2026-12-24" },
   { path: "/credits", lastModified: "2026-11-19" },
 ] as const;
 

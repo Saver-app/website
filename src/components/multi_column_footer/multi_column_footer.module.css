@@ -1,44 +1,16 @@
 .multiColumnFooter {
-  width: 100%;
-  max-width: var(--base-width);
-  padding: 0 20px;
-  margin-top: 40px;
-  margin-bottom: 48px;
+  width: var(--content-width);
+  padding-top: clamp(40px, 5cqw, 64px);
   flex-grow: 1;
   display: flex;
   flex-direction: column;
   justify-content: end;
 }
 
-.main {
-  display: flex;
-  justify-content: space-between;
-  gap: 56px;
-  padding: 56px 12px 48px;
-  border-top: 1px solid var(--border-hairline);
-}
-
-.brand {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  max-width: 260px;
-}
-
-.appIcon {
-  flex-shrink: 0;
-}
-
-.tagline {
-  color: var(--color-text-secondary);
-  font-size: 14px;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
 .linkColumns {
-  display: flex;
-  gap: 64px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px 28px;
 }
 
 .linkColumnStack {
@@ -51,10 +23,9 @@
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 22px 12px 0;
-  border-top: 1px solid var(--border-hairline);
+  margin-top: 34px;
   color: var(--color-text-secondary);
-  font-size: 13px;
+  font-size: 15px;
 
   a {
     transition: color var(--duration-fast) var(--ease-out);
@@ -66,68 +37,39 @@
 }
 
 /*
-  Between a phone and a small laptop the brand and four columns do not fit on
-  one row: the columns were squeezed until "Personal Data Request" broke over
-  three lines. The brand goes above and the columns share the full width.
+  The lettering is as wide as the page and stands on its lower edge, cut off
+  there, so the site ends on its own name.
 */
-@container root (768px <= width < 1040px) {
-  .main {
-    flex-direction: column;
-    gap: 40px;
-  }
+.wordmark {
+  height: clamp(76px, 17cqw, 230px);
+  margin-top: clamp(32px, 4.5cqw, 60px);
+  overflow: hidden;
 
-  .brand {
-    max-width: 420px;
-  }
-
-  .linkColumns {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px;
+  img {
     width: 100%;
+    height: auto;
+  }
+}
+
+/* Five columns broke "Personal Data Request" over three lines from here on. */
+@container root (width < 960px) {
+  .linkColumns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @container root (width < 768px) {
-  .main {
-    flex-direction: column;
-    padding: 44px 8px 40px;
-    gap: 40px;
-  }
-
   .linkColumns {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    width: 100%;
-  }
-
-  .linkColumnStack {
-    gap: 32px;
   }
 
   .footnotes {
-    flex-direction: column;
-    gap: 0;
-    padding: 22px 8px 0;
-    text-align: center;
-  }
-
-  /*
-    The legal links wrap here, and as running text that left a separator
-    hanging at the end of the first line. They become a centred row of 44px
-    targets instead; the zero font size takes the separators out without
-    touching the markup.
-  */
-  .footnoteTrailing > span {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    font-size: 0;
+    align-items: center;
   }
 
   .footnoteTrailing a {
-    padding: 12px 10px;
-    font-size: 13px;
+    display: flex;
+    min-height: 44px;
+    align-items: center;
   }
 }

@@ -1,0 +1,18 @@
+.navbarLogo {
+  width: auto;
+  height: 26px;
+}
+
+@container root (width < 768px) {
+  .navbarLogo {
+    height: 23px;
+  }
+}
+
+/* Lays its blocks out the way the body does, so the landmark changes nothing. */
+.main {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}

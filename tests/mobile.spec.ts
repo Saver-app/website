@@ -63,7 +63,12 @@ test("the menu opens, lists every link, and closes again", async ({ page }) => {
   const menu = page.locator("#navbar-mobile-menu");
 
   await expect(menu).toBeVisible();
-  for (const label of ["Download", "Capture", "Pricing", "Docs"]) {
+  for (const label of ["Tasks", "Bookmarks", "Habits", "Spaces"]) {
+    await expect(
+      menu.getByRole("link", { name: new RegExp(`^${label} `) }),
+    ).toBeVisible();
+  }
+  for (const label of ["iPhone and iPad", "reMarkable", "Pricing", "Docs"]) {
     await expect(
       menu.getByRole("link", { name: label, exact: true }),
     ).toBeVisible();
@@ -127,15 +132,20 @@ test("touch targets are at least 44px tall", async ({ page }) => {
 
   const heights = await page.evaluate(() => {
     const measure = (selector: string) =>
-      [...document.querySelectorAll(selector)].map((element) => ({
-        label: (element.textContent ?? "").trim().slice(0, 40),
-        height: Math.round(element.getBoundingClientRect().height),
-      }));
+      [...document.querySelectorAll(selector)]
+        /* The desktop's "Features" button is in the page but not shown. */
+        .filter((element) => element.getClientRects().length > 0)
+        .map((element) => ({
+          label: (element.textContent ?? "").trim().slice(0, 40),
+          height: Math.round(element.getBoundingClientRect().height),
+        }));
 
     return [
       ...measure("nav button"),
       ...measure("footer a"),
-      ...measure('a[href*="features/spaces"]'),
+      ...measure("#spaces :is(a, button)"),
+      ...measure("#platforms a"),
+      ...measure("#community a"),
       ...measure('a[href="#platforms"]'),
     ];
   });
@@ -144,6 +154,86 @@ test("touch targets are at least 44px tall", async ({ page }) => {
   for (const target of heights) {
     expect(target.height, target.label).toBeGreaterThanOrEqual(MIN_TARGET - 1);
   }
+});
+
+test("the board on the home page switches plans and can be ticked", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  const board = page.locator("#spaces");
+  const flights = board.getByRole("checkbox", { name: "Book the flights" });
+  await expect(flights).toHaveAttribute("aria-checked", "true");
+
+  /* Ticking only works once the page has hydrated, so retry the tap. */
+  const railPass = board.getByRole("checkbox", { name: "Buy the Japan Rail Pass" });
+  await expect(async () => {
+    await railPass.tap();
+    await expect(railPass).toHaveAttribute("aria-checked", "true", {
+      timeout: 500,
+    });
+  }).toPass();
+
+  await expect(board.getByText("3 of 5 per week")).toBeVisible();
+  await board.getByRole("checkbox", { name: "Learn 10 words, Monday" }).tap();
+  await expect(board.getByText("2 of 5 per week")).toBeVisible();
+
+  await board.getByRole("tab", { name: "A semester" }).tap();
+  await expect(flights).toBeHidden();
+  await expect(
+    board.getByRole("checkbox", { name: "Hand in the lab report" }),
+  ).toBeVisible();
+  await expect(board.getByRole("tabpanel")).toHaveAccessibleName("A semester");
+});
+
+test("picking a plan shows what it gives you, without scripts", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+
+  const pricing = page.locator("#pricing");
+  await expect(pricing.getByRole("radio", { name: /^Plus / })).toBeChecked();
+  await expect(pricing.getByText("750", { exact: true })).toBeVisible();
+  await expect(pricing.getByRole("link", { name: "Start Plus" })).toBeVisible();
+  await expect(pricing.getByText("3,000", { exact: true })).toBeHidden();
+
+  await pricing.getByRole("radio", { name: /^Pro / }).check();
+  await expect(pricing.getByText("3,000", { exact: true })).toBeVisible();
+  await expect(pricing.getByText("Custom Discord bot")).toBeVisible();
+  await expect(pricing.getByRole("link", { name: "Start Pro" })).toBeVisible();
+  await expect(pricing.getByText("750", { exact: true })).toBeHidden();
+
+  await context.close();
+});
+
+test("on a wide screen the features panel opens, and Escape closes it", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+
+  const button = page.getByRole("button", { name: "Features" });
+  const panel = page.locator("#navbar-features");
+  await expect(async () => {
+    if (!(await panel.isVisible())) {
+      await button.click();
+    }
+    await expect(panel).toBeVisible({ timeout: 500 });
+  }).toPass();
+
+  await expect(panel.getByRole("link", { name: /^Habits / })).toHaveAttribute(
+    "href",
+    "/habit-tracker",
+  );
+
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(button).toBeFocused();
 });
 
 test("the hero phone is a real image that loads without scripts", async ({
@@ -156,13 +246,13 @@ test("the hero phone is a real image that loads without scripts", async ({
   const page = await context.newPage();
   await page.goto("/");
 
-  const phone = page.getByAltText("Saver showing organized lists and tasks");
+  const phone = page.getByAltText("A shopping list in Saver", { exact: true });
   await expect(phone).toBeVisible();
   await expect
     .poll(() => phone.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
 
-  await expect(page.getByAltText("App Icon").first()).toBeVisible();
+  await expect(page.getByAltText("Saver", { exact: true })).toBeVisible();
   await context.close();
 });
 

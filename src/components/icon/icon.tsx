@@ -16,6 +16,9 @@ export function Icon({ name, filled = true, size = "medium" }: IconProps) {
     reads a heading as "cloud_offWorks offline, too". The name is passed as an
     attribute instead and drawn by the stylesheet, which looks the same and
     leaves the text as it is written.
+
+    A screen reader still says what a stylesheet draws, so without aria-hidden
+    a button reads "school A semester".
   */
   return (
     <span
@@ -24,6 +27,7 @@ export function Icon({ name, filled = true, size = "medium" }: IconProps) {
       } ${isCustomSize ? "" : styles[size]}`}
       style={isCustomSize ? { fontSize: size } : undefined}
       data-icon={name}
+      aria-hidden="true"
     />
   );
 }

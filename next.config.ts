@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   /* Keep Fast Refresh state separate from production builds. */
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   images: { unoptimized: true },
+  /*
+    The styles travel inside the page, so a first visit draws it as soon as the
+    HTML is there instead of asking for the style sheets and waiting again.
+  */
+  experimental: { inlineCss: true },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   turbopack: {
     rules: {

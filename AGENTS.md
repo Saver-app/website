@@ -39,8 +39,9 @@ Guidance for agentic coding assistants working in this repository.
 
 ### Tests
 - `npm run build && npm test` runs the Playwright suite in `tests/` against the static export in `out/` (served on port 4319 by `scripts/serve_static_export.mjs`).
-- `tests/mobile.spec.ts` covers phone widths: no sideways scrolling, the burger menu, anchor links, touch-target sizes, and the hero image.
+- `tests/mobile.spec.ts` covers phone widths: no sideways scrolling, the burger menu, the features panel, the board and the plan picker on the home page, anchor links, touch-target sizes, and the hero image.
 - `tests/seo.spec.ts` covers what a search engine reads: each page's title, description, and canonical URL, the home page's structured data, the sitemap, the links to the topic pages, that icons add no words to a page's text, and that no two links on the home page share a text. A link to somewhere the home page already links to needs its own wording, in the navbar and footer too.
+- `tests/performance.spec.ts` covers what the first paint waits for: nothing from another host, no separate style sheet, and icons from the site's own font.
 - Single spec: `npx playwright test tests/mobile.spec.ts`; single test: `npx playwright test -g "menu opens"`; one engine: `--project=mobile-safari`.
 
 ### Single-Test Patterns (when tests are added)
@@ -53,7 +54,8 @@ Guidance for agentic coding assistants working in this repository.
 - Generate OG image snapshot: `npm run take-og-snapshot`
 - Custom snapshot output path: `npm run take-og-snapshot -- public/og-preview.png`
 - Generate favicon from app icon: `npm run generate-favicon` (writes `favicon.png`, `favicon.ico`, and `apple-touch-icon.png` into `public/`; commit all three)
-- Regenerate the framed phone images in `public/assets/framed`: `npm run generate-device-frames`. Run it after replacing a screenshot in `public/assets`; `npm run build` does it automatically when an input changed. Commit the frames and `scripts/device_frames.lock.json`.
+- Regenerate the framed phone images (AVIF, with WebP as the fallback) in `public/assets/framed`: `npm run generate-device-frames`. Run it after replacing a screenshot in `public/assets`; `npm run build` does it automatically when an input changed. Commit the frames and `scripts/device_frames.lock.json`.
+- Icons: after adding a name to `MATERIAL_SYMBOLS` in `src/constants.ts`, run `npm run generate-icon-font` and commit `src/fonts`. The site makes no request to Google Fonts, and the privacy policy says so.
 - Custom icon path: `APP_ICON_PATH=public/app_icon.png npm run generate-favicon`
 
 ## Architecture and Routing Conventions

@@ -27,6 +27,7 @@ const CONTENT_TYPES = {
   ".png": "image/png",
   ".jpeg": "image/jpeg",
   ".jpg": "image/jpeg",
+  ".avif": "image/avif",
   ".webp": "image/webp",
   ".woff2": "font/woff2",
 };

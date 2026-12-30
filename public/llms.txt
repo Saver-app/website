@@ -29,13 +29,13 @@ The docs call tasks "todos". Prices are on the home page and plan limits on the 
 - Tasks: lists, sub-tasks, notes, manual ordering, and reminders with a date, a time, and optional repeating weekdays.
 - Focus mode: a timer runs while the user works through one task or a whole list, and a calendar shows the time spent. It is part of the iPhone, iPad, and web apps, not of the Android app.
 - Bookmarks: links with a title, organized in folders inside a space, with optional reminders.
-- Habits: a habit runs over a streak period of a chosen number of days. The user sets how often it must be done in that period, and optionally how many times a day. The streak continues as long as the goal is met.
+- Habits: a habit runs over a streak period of a chosen number of days. The user sets how often it must be done in that period, and optionally how many times a day. The streak continues as long as the goal is met. For daily habits on iPhone and iPad, every 7 days in a row earn a streak freeze, up to two, and a missed day uses one instead of ending the streak.
 - Capture: the phone's share sheet takes links and text. The Chrome and Safari extensions save the current page as a bookmark or a todo, or a link from the right-click menu. The Discord bot saves a message as a todo or its first link as a bookmark, and has slash commands to browse and add items.
 - Sync: with a free account, spaces sync across devices, the web app, and Discord, up to the limits of the plan.
 
 ### Platforms
 
-- iPhone and iPad: App Store. Requires iOS or iPadOS 26.1 or later.
+- iPhone and iPad: App Store. Requires iOS or iPadOS 26.1 or later. The iPad app has a sidebar, keyboard shortcuts, and right-click menus.
 - Android phones and tablets: Google Play.
 - Web app: runs in a browser on any computer.
 - Chrome extension: Chrome Web Store. Safari extension for Mac: Mac App Store, requires macOS 26.2 or later.
@@ -113,5 +113,5 @@ User guides on docs.saver-app.com.
 
 - [Discord community](https://discord.com/invite/f7BGpQFSeF): questions and chat with the team
 - [r/SaverApp](https://www.reddit.com/r/SaverApp/): tips, questions, and announcements
-- [Feedback and roadmap](https://saverapp.canny.io): feature requests and what is planned
+- [Feedback and roadmap](https://feedback.saver-app.com): feature requests and what is planned
 - [YouTube](https://www.youtube.com/@saverapp): tutorials

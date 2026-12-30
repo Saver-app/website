@@ -1,4 +1,29 @@
+/*
+  Written by `npm run generate-icon-font`, which has to run again when
+  an icon is added to MATERIAL_SYMBOLS.
+*/
+@font-face {
+  font-family: "Saver Icons";
+  font-display: block;
+  font-weight: 600;
+  src: url("../../fonts/material_symbols_rounded.woff2") format("woff2");
+}
+
+/* The width holds the place until the font is there. */
 .icon {
+  display: inline-block;
+  width: 1em;
+  font-family: "Saver Icons";
+  font-feature-settings: "liga";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+
   &::before {
     content: attr(data-icon);
   }
@@ -17,11 +42,9 @@
 }
 
 .iconOutlined {
-  font-size: inherit;
   font-variation-settings: "FILL" 0, "wght" 600, "GRAD" 0, "opsz" 30;
 }
 
 .iconFilled {
-  font-size: inherit;
   font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 30;
 }

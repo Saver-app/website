@@ -1,4 +1,4 @@
-/* eslint-disable @next/next/no-img-element */
+import { preload } from "react-dom";
 
 import styles from "./device_screenshot.module.css";
 
@@ -18,6 +18,14 @@ interface DeviceScreenshotProps {
   sizes: string;
   /** Set on the one phone that is on screen before any scrolling. */
   priority?: boolean;
+  /** Leave the shadow out on a dark panel, where it cannot be seen. */
+  shadow?: boolean;
+}
+
+function srcSetOf(name: string, format: "avif" | "webp") {
+  return FRAME_WIDTHS.map(
+    (width) => `${FRAME_DIRECTORY}/${name}_${width}w.${format} ${width}w`,
+  ).join(", ");
 }
 
 /*
@@ -34,25 +42,44 @@ export function DeviceScreenshot({
   alt,
   sizes,
   priority = false,
+  shadow = true,
 }: DeviceScreenshotProps) {
-  const srcSet = FRAME_WIDTHS.map(
-    (width) => `${FRAME_DIRECTORY}/${name}_${width}w.webp ${width}w`,
-  ).join(", ");
+  const fallback = `${FRAME_DIRECTORY}/${name}_${FRAME_WIDTHS[1]}w`;
+
+  /* React preloads an <img> by itself, but not one inside a <picture>. */
+  if (priority) {
+    preload(`${fallback}.avif`, {
+      as: "image",
+      type: "image/avif",
+      imageSrcSet: srcSetOf(name, "avif"),
+      imageSizes: sizes,
+      fetchPriority: "high",
+    });
+  }
 
   return (
-    <div className={styles.deviceScreenshot}>
-      <img
-        className={styles.image}
-        src={`${FRAME_DIRECTORY}/${name}_${FRAME_WIDTHS[1]}w.webp`}
-        srcSet={srcSet}
-        sizes={sizes}
-        alt={alt}
-        width={FRAME_WIDTH}
-        height={FRAME_HEIGHT}
-        loading={priority ? "eager" : "lazy"}
-        decoding={priority ? undefined : "async"}
-        fetchPriority={priority ? "high" : undefined}
-      />
+    <div
+      className={`${styles.deviceScreenshot} ${shadow ? styles.shadow : ""}`}
+    >
+      <picture>
+        <source
+          type="image/avif"
+          srcSet={srcSetOf(name, "avif")}
+          sizes={sizes}
+        />
+        <img
+          className={styles.image}
+          src={`${fallback}.webp`}
+          srcSet={srcSetOf(name, "webp")}
+          sizes={sizes}
+          alt={alt}
+          width={FRAME_WIDTH}
+          height={FRAME_HEIGHT}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? undefined : "async"}
+          fetchPriority={priority ? "high" : undefined}
+        />
+      </picture>
     </div>
   );
 }
