@@ -34,7 +34,20 @@ export default function ImpressumPage() {
         <li>
           <a href="https://app.saver-app.com/">app.saver-app.com</a>
         </li>
+        <li>
+          <a href="https://docs.saver-app.com/">docs.saver-app.com</a>
+        </li>
+        <li>
+          <a href="https://feedback.saver-app.com/">feedback.saver-app.com</a>
+        </li>
+        <li>
+          <a href="https://translate.saver-app.com/">translate.saver-app.com</a>
+        </li>
+        <li>
+          <a href="https://support.saver-app.com/">support.saver-app.com</a>
+        </li>
         <li>Saver mobile and desktop apps</li>
+        <li>The Saver app for reMarkable tablets</li>
         <li>Saver browser extensions</li>
         <li>The Saver Discord bot and account connection</li>
       </ul>

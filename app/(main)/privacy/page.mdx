@@ -1,8 +1,8 @@
 # Saver Privacy Policy and Your Data Rights
 
-Last updated August 27, 2026
+Last updated December 24, 2026
 
-This Privacy Policy explains how Saver processes personal data when you use [saver-app.com](https://saver-app.com), [app.saver-app.com](https://app.saver-app.com), the Saver apps for iPhone, iPad, Android, and desktop, Saver browser extensions, the Saver Discord bot and account connection, or Saver support (together, the "Services").
+This Privacy Policy explains how Saver processes personal data when you use [saver-app.com](https://saver-app.com), the documentation at [docs.saver-app.com](https://docs.saver-app.com), [app.saver-app.com](https://app.saver-app.com), the Saver apps for iPhone, iPad, Android, and desktop, the Saver app for reMarkable tablets, Saver browser extensions, the Saver Discord bot and account connection, the feedback and roadmap board at [feedback.saver-app.com](https://feedback.saver-app.com), Saver Translate at [translate.saver-app.com](https://translate.saver-app.com), or Saver support, including Saver Support at [support.saver-app.com](https://support.saver-app.com) (together, the "Services").
 
 The controller for the processing described in this policy is:
 
@@ -24,22 +24,23 @@ Apple, Google, Paddle, Discord, and other providers may also act as independent 
 4. [Cookies and device storage](#cookies)
 5. [Google, Apple, and Discord account connections](#sociallogins)
 6. [Shared spaces and invitations](#clausea)
-7. [Browser extensions and share features](#clausec)
-8. [Discord bot and dashboard](#clauseb)
-9. [Purchases and subscriptions](#payments)
-10. [Recipients and service providers](#whoshare)
-11. [International transfers](#intltransfers)
-12. [Retention and deletion](#inforetain)
-13. [Security](#infosafe)
-14. [Your rights and choices](#privacyrights)
-15. [Children](#children)
-16. [Changes and contact](#policyupdates)
+7. [Browser extensions, share features, and reMarkable](#clausec)
+8. [Discord bot](#clauseb)
+9. [Feedback board, Saver Translate, and Saver Support](#feedback)
+10. [Purchases and subscriptions](#payments)
+11. [Recipients and service providers](#whoshare)
+12. [International transfers](#intltransfers)
+13. [Retention and deletion](#inforetain)
+14. [Security](#infosafe)
+15. [Your rights and choices](#privacyrights)
+16. [Children](#children)
+17. [Changes and contact](#policyupdates)
 
 <span id="scope"></span>
 
 ## 1. Scope and data sources
 
-This policy applies when personal data is transmitted to Saver or a provider used to deliver the Services. Some Saver features can be used offline. Content that remains only on your device is not received by Saver until you choose to publish, sync, share, or otherwise transmit it.
+This policy applies when personal data is transmitted to Saver or a provider used to deliver the Services. Some Saver features can be used offline. Content that remains only on your device is not received by Saver until you choose to publish, sync, share, or otherwise transmit it. If you back up your device with a service such as iCloud or Google, that backup may include the app's local data; you control it in your device settings.
 
 We receive data:
 
@@ -77,6 +78,20 @@ Saver may process:
 - app preferences, active or default spaces and folders, feature settings, plan limits, and sync state; and
 - local records and deletion or synchronisation metadata needed for offline operation.
 
+### Reminders and push notifications
+
+If you set a reminder on a task or bookmark in a synced space, Saver stores the item and its title, the space, the date and time, the days it repeats on, your time zone, and whether it plays a sound or counts as important. Reminders for habits and for items in offline spaces stay on your device.
+
+So that reminders arrive at the right time, the apps, the web app, and the browser extensions also save your device's time zone, for example Europe/Berlin, in your account.
+
+When you are signed in on an iPhone, an iPad, or an Android device, the app registers a push token or a Firebase installation ID. Saver stores it in your account together with the platform and the registration time. When a reminder is due, Google's Firebase Cloud Messaging, and for Apple devices also the Apple Push Notification service, receives that identifier, the title of the item, and a short text, and delivers the notification. It can appear on your lock screen. You can switch notifications off in your device settings.
+
+### Focus mode
+
+Focus mode measures how long you work on a task. While the timer runs, its times stay on your device. When a timed task in a synced space is checked off, Saver stores an entry in your account with the task and its title, the space, the start and end, each stretch of work, and the total time. You see these entries in your calendar and can delete them there. Other members of a shared space cannot see them. Focus mode does not block apps and does not read which apps or websites you use.
+
+### Sensitive content
+
 Saver does not ask you to provide special-category data such as health, religious, political, or sexual information. Free-form tasks, habits, bookmarks, shared content, and Discord messages can nevertheless contain such information if a user chooses to enter or save it. Avoid adding sensitive personal data unless it is necessary and you are authorised to do so. Saver does not use the contents of your items to build advertising profiles.
 
 ### Collaboration and invitation data
@@ -85,17 +100,25 @@ For shared spaces, we may process member user IDs and display names, roles, perm
 
 ### Browser-extension and share data
 
-When you open a signed-in Saver browser-extension popup, the extension may automatically save the active tab if a destination is configured. It processes the tab title and full URL, as well as the Saver account, space, folder, preference, and recent-bookmark data needed to perform the feature.
+When you open a signed-in Saver browser-extension popup, the extension may automatically save the active tab to the space you have chosen or, if you have not chosen one, to the first space you can edit. It processes the tab title and full URL, as well as the Saver account, space, folder, preference, reminder, time-zone, and recent-bookmark data needed to perform the feature.
 
-When you use an operating-system share sheet, Saver receives only the content you choose to send to it. Flutter-based clients can handle shared text, URLs, or a supported attachment reference and may save the result as a bookmark at your request. The current Swift share extension reads shared text, including a web URL represented as text, on the device and does not save it to Saver or transmit it to Saver's servers.
+When you use an operating-system share sheet, Saver receives only the text or link you choose to send to it. The iPhone, iPad, and Android apps show you a form first and save a task or bookmark only after you confirm. On iPhone and iPad, the shared text or link stays in storage on the device until the Saver app next opens. The app then creates the item, deletes that temporary file, and syncs the item if its space is synced.
 
 If you copy an invitation, Saver places the invitation link or token on the system clipboard. An app or person you choose through the operating system's share interface receives the selected invitation or content and applies its own privacy practices.
 
+### reMarkable data
+
+If you connect a reMarkable tablet, we process a short-lived pairing code, a device name (the tablet's model or host name), an access token that we store only as a hash, and the times at which the tablet was connected and last used. The tablet receives the spaces, tasks, bookmarks, and habits it shows, and sends back what you add or change there. Section 7 has the details.
+
 ### Discord data
 
-When you link Discord, install the bot, or invoke a bot feature, we may process Discord and Saver user IDs, username and global display name, guild and channel IDs, message and application IDs, permissions, commands, modal input, interaction tokens, and relevant timestamps.
+When you link Discord, install the bot, or invoke a bot feature, we may process Discord and Saver user IDs, username and global display name, guild and channel IDs, message and application IDs, permissions, commands, modal input, interaction tokens, and relevant timestamps. If you set a phone reminder for a saved message, we store the title and time you enter. If you subscribe through Discord, we also process your Discord subscription status.
 
 For a message command, Discord provides the selected message. Saver may process its text, links, embeds, components, attachment names, URLs, and supported attachment content to carry out the command. If you customise a bot for a guild, we may also process the guild ID, updater's Discord ID, nickname, biography, avatar, banner, and update time.
+
+### Feedback, translation, and support-request data
+
+If you sign in to the feedback board or to Saver Translate, we process your Firebase user ID, your email address, a public name or username, and the posts, comments, votes, reports, translations, and reviews you submit there. If you send a request at support.saver-app.com, we process your email address, your messages and images, and the details you add. Section 9 describes the three sites.
 
 ### Purchase and subscription data
 
@@ -107,15 +130,21 @@ Saver does not receive your full payment-card number or card security code. Paym
 
 When a device requests a website, API, authentication, database, or bot endpoint, Saver and its infrastructure providers may process the IP address, request date and time, requested URL, referrer where supplied, browser or app user agent, operating system or app version, language, response status, traffic-routing information, and security or error logs.
 
+To prevent abuse, some server functions count requests per account or under a hashed form of an IP address or email address.
+
+When the iPhone and iPad app starts, it requests a push token from Apple and Google and loads plan information from RevenueCat under an anonymous ID, even if you are not signed in. Saver's own servers receive the push token only after you sign in.
+
 Firebase may process installation or app identifiers, authentication logs, and App Check tokens or attestation material. On the web app, reCAPTCHA v3 evaluates technical and interaction signals to help distinguish legitimate use from abuse. Saver does not use that assessment for advertising or to make decisions with legal or similarly significant effects.
 
 If you install or update Saver for Android through Google Play, Google may process information about the app, your device, your Google account, the installation or update, and related activity under [Google's Privacy Policy](https://policies.google.com/privacy).
 
-Saver does not operate advertising, Firebase Analytics, Google Analytics, cross-app tracking, or a third-party crash-reporting service in the audited mobile apps and extensions. Provider SDKs may still process limited diagnostic, usage, and user or device identifier data for their own service operation and provider analytics, as described in their privacy manifests and notices.
+Saver does not operate advertising, Firebase Analytics, Google Analytics, cross-app tracking, or a third-party crash-reporting service in its apps, extensions, and websites. Provider SDKs may still process limited diagnostic, usage, and user or device identifier data for their own service operation and provider analytics, as described in their privacy manifests and notices.
 
 ### Support and transactional communications
 
 If you contact us, we process your name, email address, topic, message, attachments or other information you provide, and the correspondence required to respond. Email delivery may involve your address, the message content, and an account-verification, password-reset, or other action link.
+
+You can write to us by email, through the contact form on saver-app.com, through Saver Support, or through WhatsApp. If you choose WhatsApp, WhatsApp also processes your phone number, profile name, and messages under its own terms. We use them only to answer you.
 
 <span id="infouse"></span>
 <span id="legalbases"></span>
@@ -144,9 +173,19 @@ Where the GDPR or UK GDPR applies, we rely on the following legal bases:
       <td>Performance of a contract (Article 6(1)(b))</td>
     </tr>
     <tr>
-      <td>Provide shared spaces, invitations, extensions, share features, and Discord features</td>
-      <td>Content, collaboration, tab, share, Discord, and permission data</td>
+      <td>Remind you at the time you choose and record focus time</td>
+      <td>Reminders, time zone, push identifiers, item titles, and focus entries</td>
+      <td>Performance of a contract (Article 6(1)(b))</td>
+    </tr>
+    <tr>
+      <td>Provide shared spaces, invitations, extensions, share features, the reMarkable app, and Discord features</td>
+      <td>Content, collaboration, tab, share, tablet, Discord, and permission data</td>
       <td>Performance of a contract (Article 6(1)(b)); legitimate interests in secure collaboration and enforcing permissions (Article 6(1)(f))</td>
+    </tr>
+    <tr>
+      <td>Provide the feedback board and Saver Translate</td>
+      <td>Account identifiers, public name or username, posts, comments, votes, reports, translations, and reviews</td>
+      <td>Performance of a contract (Article 6(1)(b)); legitimate interests in learning what users need, crediting and checking contributions, and preventing spam and abuse (Article 6(1)(f))</td>
     </tr>
     <tr>
       <td>Administer plans, purchases, refunds, and entitlements</td>
@@ -157,6 +196,11 @@ Where the GDPR or UK GDPR applies, we rely on the following legal bases:
       <td>Provide support and send transactional messages</td>
       <td>Contact, support, account, and technical data</td>
       <td>Performance of a contract or pre-contract steps (Article 6(1)(b)); legitimate interests in answering requests and improving support (Article 6(1)(f))</td>
+    </tr>
+    <tr>
+      <td>Answer data-protection requests, reports of illegal content, and appeals</td>
+      <td>Contact data, the request or report, and the content or account it concerns</td>
+      <td>Legal obligation (Article 6(1)(c)); legitimate interests in documenting our decisions (Article 6(1)(f))</td>
     </tr>
     <tr>
       <td>Operate, troubleshoot, and protect the Services</td>
@@ -180,7 +224,7 @@ The account information and content needed for the features you request are cont
 
 ## 4. Cookies and device storage
 
-Saver does not use advertising or analytics cookies. The public marketing website does not currently set a Saver cookie or run analytics.
+Saver does not use advertising or analytics cookies. The public marketing website and the documentation do not currently set a Saver cookie or run analytics.
 
 The web app and other Saver clients do use necessary storage and provider-controlled technologies:
 
@@ -196,7 +240,7 @@ The web app and other Saver clients do use necessary storage and provider-contro
     <tr>
       <td>Web app</td>
       <td>IndexedDB, local storage, and session storage</td>
-      <td>Keep Firebase sign-in state, app configuration, security state, Discord OAuth state, and short-lived technical or cleanup flags. Sign-in data remains until sign-out, expiry, or browser-data deletion; session data normally ends with the tab or browser session.</td>
+      <td>Keep Firebase sign-in state, app configuration, language, display preferences, running focus timers, security state, Discord OAuth state, and short-lived technical or cleanup flags. Sign-in data remains until sign-out, expiry, or browser-data deletion; session data normally ends with the tab or browser session.</td>
     </tr>
     <tr>
       <td>Web app security</td>
@@ -223,6 +267,26 @@ The web app and other Saver clients do use necessary storage and provider-contro
       <td>App databases, preferences, caches, files, and provider credential stores</td>
       <td>Support offline content, settings, Firebase cache and sessions, Google sign-in, and RevenueCat purchaser and entitlement state. Offline data may remain after sign-out.</td>
     </tr>
+    <tr>
+      <td>Feedback board</td>
+      <td>Session cookie <code>__Host-saver_feedback_session</code>, local storage</td>
+      <td>Keep you signed in to feedback.saver-app.com for up to 60 days after you sign in, and remember your language and appearance choice. Sign out to remove the cookie. Firebase, App Check with reCAPTCHA v3, and the Google and Apple sign-in scripts load only when you open sign-in; reCAPTCHA can then set its <code>_GRECAPTCHA</code> cookie.</td>
+    </tr>
+    <tr>
+      <td>Saver Translate</td>
+      <td>Session cookie <code>saver_translate_session</code>, local storage</td>
+      <td>Keep you signed in to translate.saver-app.com for up to 60 days after you sign in, and remember your appearance choice. Sign out to remove the cookie. Every page requires sign-in, so Firebase, App Check with reCAPTCHA v3, and the Google and Apple sign-in scripts load when the sign-in page opens.</td>
+    </tr>
+    <tr>
+      <td>Saver Support</td>
+      <td>Session cookie <code>__Host-saver_support_session</code>, local storage, session storage</td>
+      <td>Let you see your requests for up to 60 days after you sign in, send a request, or open one from an email, also without an account. Local storage remembers your language and appearance choice; session storage holds app details until you send the form. The sign-in scripts of Firebase, Google, and Apple load only when you open sign-in.</td>
+    </tr>
+    <tr>
+      <td>Documentation</td>
+      <td>Local storage, embedded YouTube player</td>
+      <td>Remember your appearance choice. The reMarkable page shows a YouTube video in YouTube's privacy-enhanced mode. When the player loads, YouTube receives your IP address and browser data and may store data on your device.</td>
+    </tr>
   </tbody>
 </table>
 
@@ -240,7 +304,7 @@ Saver supports email and password, Google, and Apple sign-in. We do not offer Fa
 
 Google or Apple may provide a provider user identifier, name, email address, profile image or related authentication information shown in the authorisation flow. Apple may provide name and email only on the first authorisation. Authentication tokens are exchanged with Firebase to sign you in; Saver does not receive your Google or Apple password.
 
-Optional Discord account linking in the main Saver apps requests Discord's basic `identify` scope. The connection can provide a Discord user ID, username, and global display name. Saver briefly uses the OAuth code and access token to complete the link, then stores the Saver-to-Discord account mapping and link timestamps. Disconnecting Discord removes that mapping from Saver's active account-link records; Discord may retain its own authorisation records.
+Optional Discord account linking in the web app and the Android app requests Discord's basic `identify` scope. The connection can provide a Discord user ID, username, and global display name. Saver briefly uses the OAuth code and access token to complete the link, then stores the Saver-to-Discord account mapping and link timestamps. Disconnecting Discord removes that mapping from Saver's active account-link records; Discord may retain its own authorisation records.
 
 
 <span id="clausea"></span>
@@ -251,19 +315,19 @@ Content in a shared space is visible to authorised members and may be edited, as
 
 Anyone who has a valid invitation link may be able to retrieve limited invitation-preview information, such as the space name, before signing in. Link-preview systems may also request that information. Preview responses can be cached briefly. Do not publish an invitation link where unintended recipients can access it.
 
-If you leave a space or delete your account, content you contributed to a space owned by someone else may remain so the shared workspace continues to function. The content may continue to contain your contributor identifier unless it is removed or anonymised. You can ask us to assess a deletion or anonymisation request through the methods in section 14.
+If you leave a space or delete your account, content you contributed to a space owned by someone else may remain so the shared workspace continues to function. The content may continue to contain your contributor identifier unless it is removed or anonymised. You can ask us to assess a deletion or anonymisation request through the methods in section 15.
 
 Only invite people and add information about them when you have authority to do so. Other members are independent recipients of information you choose to share with them.
 
 <span id="clausec"></span>
 
-## 7. Browser extensions and share features
+## 7. Browser extensions, share features, and reMarkable
 
-Saver offers or develops extensions for Chrome, Edge, Firefox, and Safari. The extension is designed to process a tab or link only when you activate a Saver feature. If you are signed in and have configured a destination, opening the popup can automatically save the current tab's title and full URL. If you choose **Save link as bookmark** from the browser's context menu, the extension processes the link URL and available link text, selected text, or referring-page URL to prepare a local bookmark draft. The extension does not continuously collect your general browsing history for advertising or profiling.
+Saver offers or develops extensions for Chrome, Edge, Firefox, and Safari. The extension is designed to process a tab or link only when you activate a Saver feature. If you are signed in, opening the popup can automatically save the current tab's title and full URL to the space you have chosen or, if you have not chosen one, to the first space you can edit. If you choose **Save link as bookmark** from the browser's context menu, the extension processes the link URL and available link text, selected text, or referring-page URL to prepare a local bookmark draft. The extension does not continuously collect your general browsing history for advertising or profiling.
 
 The current Firefox package declares a content-script match for all website URLs, so Firefox may display a broad website-access permission. The script's sign-in bridge accepts account messages only from `app.saver-app.com`; the broad match is not used to read page content or browsing history. This permission should be narrowed in a future extension build where technically possible.
 
-The extension also reads the minimum Saver account, membership, space, folder, preference, and bookmark data needed to show destinations and recent saves. The Saver web app can pass a short-lived custom Firebase token to the installed extension through an origin-checked message so the extension can sign in.
+The extension also reads the minimum Saver account, membership, space, folder, preference, and bookmark data needed to show destinations and recent saves. It can show, set, and delete reminders for bookmarks and saves your time zone for them. The Saver web app can pass a short-lived custom Firebase token to the installed extension through an origin-checked message so the extension can sign in.
 
 Extension-local sign-in and preference data is stored as described in section 4. Removing the extension or clearing its data removes that local copy, but it does not delete bookmarks already synced to Saver.
 
@@ -271,36 +335,128 @@ The Safari extension's purchase interface can send your Saver user ID to Revenue
 
 Native share features receive only content you deliberately select through the operating system. Third-party apps or websites you share from remain responsible for their own processing.
 
+<span id="remarkable"></span>
+
+### Saver on reMarkable tablets
+
+You connect a tablet by scanning a QR code or typing an eight-character code and approving it in the Saver web app. The code is valid for ten minutes. The tablet then receives an access token, which it keeps in a settings file on the device; Saver stores only a hash of it. Anyone who has the unlocked tablet can use this access.
+
+The tablet loads your synced spaces, tasks, bookmarks, and habits from Saver when you open the app and does not keep a separate copy of them. If you turn selected handwriting into a task, reMarkable's own service recognises the handwriting under reMarkable's terms, and Saver receives only the resulting text.
+
+You can see and revoke connected tablets in the settings of the web app. Unlinking on the tablet removes the token from the tablet only, so also revoke it in the web app, especially if you lose the tablet or give it away.
+
 <span id="clauseb"></span>
 
-## 8. Discord bot and dashboard
+## 8. Discord bot
 
 The Saver bot responds to signed Discord interactions and does not continuously listen to every server conversation. Discord provides command input and, for a message context-menu command, the specific message you selected.
 
-The separate dashboard sends the guild or channel destination and message content you enter to its API only when you submit the delivery request. Its Discord OAuth scopes and browser storage are described in sections 4 and 5.
+The bot runs on a server in Falkenstein, Germany, that Saver rents from the hosting provider Hetzner. It stores its data in the same Firestore database as the other Services.
 
 Depending on the command, Saver may:
 
 - store selected message text as a todo;
 - scan selected text, embeds, attachments, or components for a link and store the resulting bookmark title and URL;
-- copy selected message text, embeds, attachment content, source identifiers, and the saving user's identity to a chosen Discord direct message or channel; or
+- copy selected message text, embeds, attachment content, source identifiers, and the saving user's identity to a chosen Discord direct message or channel;
+- store a phone reminder for a saved message with the title and time you enter; or
 - read your permitted Saver spaces, folders, todos, bookmarks, habits, plan, and settings to show or update the requested result.
 
 Most personal command responses are configured as ephemeral Discord responses. A message deliberately copied to a channel or direct message remains subject to that destination's audience and Discord's retention and deletion controls. A channel administrator or recipient may also copy it independently.
 
 Guild appearance features may store a custom nickname, biography, avatar, banner, guild identifier, updater identifier, and update time in Firestore and send the customisation to Discord. Discord may record an audit-log reason containing the updater's Discord identity.
 
-Selected messages and attachments can contain another person's personal or sensitive information. Use these commands only when you have authority to process and copy that content. Saver may log errors needed to diagnose a failed bot request; do not use the bot to transmit secrets.
+Selected messages and attachments can contain another person's personal or sensitive information. Use these commands only when you have authority to process and copy that content. If a bot request fails, the error log can contain Discord IDs, attachment addresses, and parts of the message; do not use the bot to transmit secrets.
+
+If you subscribe through Discord, Discord tells the bot when your subscription starts, changes, or ends, and the bot checks the active subscriptions once a day. It stores your Discord user ID and the subscription status and, if your account is linked, passes the entitlement to RevenueCat under your Saver user ID.
+
+<span id="feedback"></span>
+
+## 9. Feedback board, Saver Translate, and Saver Support
+
+The feedback board, Saver Translate, and Saver Support are separate websites. You sign in to them with your Saver account; Saver Support also works without one. This section describes what each of them stores and shows.
+
+### Feedback and roadmap board
+
+At [feedback.saver-app.com](https://feedback.saver-app.com) anyone can read feedback posts, comments, their status history, and the roadmap without an account. To post, vote, comment, or report, you sign in with your Saver account, either on the page or from a Saver app.
+
+When you sign in, Firebase confirms your Saver account to the feedback server, which then receives your Firebase user ID, your email address and whether it is verified, and the name on your Saver account. The server stores:
+
+- your Firebase user ID, email address, and the public name you choose (we suggest the first word of your Saver name, never your email address);
+- the posts, comments, votes, and reports you submit, with their times, and the apps you mark a post as relevant to;
+- when your account was created and last used, and a session record for each browser you sign in with; and
+- if we suspend an account, the time and the reason.
+
+**What is public:** posts and comments with your public name and dates, and the number of votes a post has. Search engines can list public posts. Your email address is never shown on the board, not even on its administration pages, and nobody can see who voted for a post.
+
+**Opening the board from an app:** a signed-in Saver app sends its sign-in token to the feedback server and receives a code that works once and for two minutes. This creates your account on the board if you do not have one yet. The app opens the board with that code in the address fragment, which browsers do not send to servers; the page exchanges it for a session.
+
+**Moderation and notifications:** Saver administrators can change a post's status, merge duplicate posts (votes move to the remaining post), hide posts or comments, and suspend accounts that misuse the board. When someone posts or reports content, the post title or report reason and note, the public name of the person, and a link may be sent to a private Saver team channel on Discord.
+
+**Abuse prevention:** the server counts requests per account, and sign-in attempts per IP address, in memory to limit spam. These counters are not written to disk.
+
+**Retention and deletion:** your account and votes remain until you delete your feedback data on the account page of the board or ask us to. A session ends no later than 60 days after your last visit. Deleting your feedback data removes your account, sessions, votes, and reports. Your posts and comments then remain part of the public discussion without your name.
+
+You can delete your own comments at any time, and your own post while nobody else has voted for it. A deleted comment that others have replied to is no longer shown publicly, but it stays stored so that the discussion keeps its order. You can ask us to remove such a comment or other content you wrote. If your account is suspended, you cannot use the account page, so please write to us.
+
+Deleting your Saver account does not yet remove your feedback data automatically; use the account page first or contact us. The server keeps daily copies of its database for 14 days, so deleted data leaves these copies after that time.
+
+<span id="translate"></span>
+
+### Saver Translate
+
+At [translate.saver-app.com](https://translate.saver-app.com) volunteers suggest and review translations of the texts in the Saver apps. Every page requires you to sign in with your Saver account.
+
+When you sign in, Firebase confirms your Saver account to the Saver Translate server, which then receives your Firebase user ID, your email address and whether it is verified, and the name on your Saver account. The first time, you choose a display name and a username, and no account is made before you have chosen them. We suggest the first word of your Saver name, never your email address. The server stores:
+
+- your Firebase user ID, your email address, and the display name and username you chose. You can change the display name in the settings; the username stays;
+- the languages you choose, the translations you suggest, your votes and comments, the reviews you give, any request for reviewer rights with its message, and a record of these actions with their times; and
+- when your account was created and last used, and a session record for each browser or app you sign in with.
+
+**What other contributors see:** everyone who is signed in to Saver Translate can see your username, display name, languages, role, the date you joined, and your contributions, their number, and your activity. Your email address is visible only to you and to Saver administrators.
+
+**What becomes public:** accepted translations are added to Saver's public translations repository on GitHub and are shipped with the Saver apps. The repository records the usernames of the people who translated or reviewed the texts in an update and, for each reviewed text, the reviewer's username and the date of the review. This information is public and stays in the repository's history.
+
+**Abuse prevention:** the server counts sign-in attempts per IP address in memory to limit abuse. These counters are not written to disk.
+
+**Retention and deletion:** your account and contributions remain until you ask us to delete them. Saver Translate does not have its own delete control yet, so use the methods in section 15. Accepted translations remain part of Saver, and usernames already published in the repository's history may remain there. Deleting your Saver account does not yet remove your Saver Translate data automatically.
+
+<span id="support"></span>
+
+### Saver Support
+
+At [support.saver-app.com](https://support.saver-app.com) you can send us a request and read our answers, with or without a Saver account. The server stores:
+
+- your email address, your name if you give one, the topic, subject, and language, the app your request is about, and all messages in the request;
+- up to three images per message. We store them unchanged, so remove details such as the location from a photo first if you do not want to send them;
+- app details, if you open the form from a Saver app or add them yourself: app, version, build, operating system, device, language, and plan. The form shows them before you send it, and you can remove them;
+- for a report of illegal content, the reason, the exact location, and your name; for a data-protection request, what you ask for; and
+- if you sign in, your Firebase user ID, your confirmed email address, your first name, when the account was created and last used, and a session record for each browser.
+
+**Emails:** we send confirmations and answers through Resend. Each of these emails contains a link that opens your request without signing in, so do not forward it to people who should not read the request. Emails you send us pass through the forwarding service of our domain (Cloudflare or Namecheap) and arrive in our mailbox at Google. An email that belongs to a request can also be added to that request.
+
+**Notifications:** the number and topic of a new request and a link to it may be sent to a private Saver team channel on Discord. Your name, email address, and message are not included.
+
+**Abuse prevention:** the server counts requests and sign-in attempts in memory to limit spam. These counters are not written to disk.
+
+**Retention and deletion:** a request that waits for your answer counts as solved after 14 days. We delete a solved request 24 months after its last message. Reports of illegal content, data-protection requests, appeals, and security reports are kept for 36 months so that we can show how we handled them. Images are deleted after 90 days, the log of incoming emails after 30 days, and the log of sent emails after 90 days. The server keeps daily copies of its database, without images, for 14 days.
+
+You can ask us to delete your requests earlier, unless we have to keep them by law or for a dispute. Deleting your Saver account does not yet delete your support requests automatically, so tell us if you want both.
+
+### Hosting, server logs, and legal bases
+
+The three sites run on a server in Frankfurt am Main, Germany, that Saver rents from the hosting provider Datalix. Requests to these sites can pass through Cloudflare first. The web server logs each request with the IP address, date and time, requested address, response status, referrer, and browser identifier, and keeps these logs for 14 days to find errors and stop abuse.
+
+The legal bases are providing the site you choose to use (Article 6(1)(b)) and our legitimate interests in learning what users need, crediting and checking contributions, answering requests, keeping the sites free of spam and abuse, and keeping them secure (Article 6(1)(f)). For data-protection requests and reports of illegal content, the basis is also our legal obligation to handle them (Article 6(1)(c)).
 
 <span id="payments"></span>
 
-## 9. Purchases and subscriptions
+## 10. Purchases and subscriptions
 
 The provider shown at checkout processes the purchase:
 
 - Paddle is the authorised reseller for supported Saver web purchases and collects the payment and contact information needed for checkout, tax, fraud prevention, receipts, cancellations, and refunds;
 - Apple handles App Store and StoreKit payment credentials;
-- Google handles Google Play payment credentials;
+- Google handles payment credentials for subscriptions bought through Google Play;
 - Discord handles Discord Premium App payment credentials when that purchase channel is offered; and
 - RevenueCat manages product offerings, receipts, subscription status, and entitlements across supported channels.
 
@@ -310,7 +466,7 @@ Deleting a Saver account does not automatically cancel a subscription or erase t
 
 <span id="whoshare"></span>
 
-## 10. Recipients and service providers
+## 11. Recipients and service providers
 
 We disclose data only as needed for the Services, at your direction, or as required by law. Current recipient categories include:
 
@@ -324,19 +480,27 @@ We disclose data only as needed for the Services, at your direction, or as requi
   <tbody>
     <tr>
       <td><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a></td>
-      <td>DNS, content delivery, traffic security, and network logs for Saver domains; processes IP addresses, routing and request data.</td>
+      <td>DNS, content delivery, traffic security, and network logs for Saver domains, and forwarding of emails to our saver-app.com addresses; processes IP addresses, routing, request, and email data.</td>
     </tr>
     <tr>
       <td><a href="https://vercel.com/legal/privacy-notice">Vercel</a></td>
-      <td>Hosting for the public marketing website; processes website requests and associated technical logs.</td>
+      <td>Hosting for the public marketing website and the documentation; processes website requests and associated technical logs.</td>
+    </tr>
+    <tr>
+      <td><a href="https://datalix.eu/privacypolicy">Datalix</a></td>
+      <td>Server hosting in Frankfurt am Main, Germany, for the feedback board, Saver Translate, and Saver Support; the server holds their databases, web-server logs, and the backups of the feedback board and Saver Support.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.hetzner.com/legal/privacy-policy">Hetzner</a></td>
+      <td>Server hosting in Falkenstein, Germany, for the Discord bot; the server processes bot requests and holds its error logs.</td>
     </tr>
     <tr>
       <td><a href="https://firebase.google.com/support/privacy/">Google and Firebase</a></td>
-      <td>Authentication, Firestore database and cache, Cloud Functions, Firebase Hosting, App Check and reCAPTCHA, Google sign-in, Google-hosted web assets, Google Play distribution, and Google Play purchases. Processes the relevant account, content, purchase, request, and security data.</td>
+      <td>Authentication and some account emails, Firestore database and cache, Cloud Functions, Firebase Hosting, Firebase Cloud Messaging for push notifications, App Check and reCAPTCHA, Google sign-in, Google-hosted web assets, the YouTube player in the documentation, our mailbox for support and contact emails, Google Play distribution, and Google Play purchases. Processes the relevant account, content, reminder, purchase, request, email, and security data.</td>
     </tr>
     <tr>
       <td><a href="https://www.apple.com/legal/privacy/">Apple</a></td>
-      <td>Sign in with Apple and Apple-hosted authentication assets, App Store and StoreKit purchases, and provider-managed credentials. Apple may receive ordinary request data when those assets load.</td>
+      <td>Sign in with Apple and Apple-hosted authentication assets, delivery of push notifications to Apple devices including the title of the item, App Store and StoreKit purchases, and provider-managed credentials. Apple may receive ordinary request data when those assets load.</td>
     </tr>
     <tr>
       <td><a href="https://www.revenuecat.com/privacy/">RevenueCat</a></td>
@@ -348,15 +512,31 @@ We disclose data only as needed for the Services, at your direction, or as requi
     </tr>
     <tr>
       <td><a href="https://discord.com/privacy">Discord</a></td>
-      <td>Discord account linking, bot interactions, guild and channel delivery, selected content, attachments, customisation, and Discord purchases when offered.</td>
+      <td>Discord account linking, bot interactions, guild and channel delivery, selected content, attachments, customisation, Discord purchases when offered, and notices to the Saver team about new feedback posts, reports, and support requests.</td>
+    </tr>
+    <tr>
+      <td><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a></td>
+      <td>Hosts Saver's public translations repository; receives accepted translations together with the usernames of the people who translated or reviewed them.</td>
     </tr>
     <tr>
       <td><a href="https://resend.com/legal/privacy-policy">Resend</a></td>
-      <td>Delivery of account-verification, password-reset, and other transactional emails.</td>
+      <td>Delivery of account-verification, password-reset, and other transactional emails, and of confirmations and answers from Saver Support.</td>
     </tr>
     <tr>
       <td><a href="https://web3forms.com/privacy">Web3Forms</a></td>
-      <td>Delivery and spam screening of support-form submissions.</td>
+      <td>Delivery and spam screening of messages sent with the contact form on saver-app.com.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.namecheap.com/legal/general/privacy-policy/">Namecheap</a></td>
+      <td>Forwarding of emails sent to our saver-app.dev addresses.</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.whatsapp.com/legal/privacy-policy-eea">WhatsApp</a></td>
+      <td>Messages you send us through the WhatsApp link on the support page.</td>
+    </tr>
+    <tr>
+      <td><a href="https://remarkable.com/legal/privacy-policy">reMarkable</a></td>
+      <td>Recognises handwriting that you turn into a task on a reMarkable tablet; acts as an independent provider of your tablet.</td>
     </tr>
     <tr>
       <td><a href="https://unpkg.com/">unpkg</a></td>
@@ -381,9 +561,9 @@ We do not sell personal data, share it with data brokers, or disclose it for cro
 
 <span id="intltransfers"></span>
 
-## 11. International transfers
+## 12. International transfers
 
-Saver's primary Cloud Firestore database is configured for Firebase's `eur3` European multi-region. Not every component remains in the EEA: Firebase Authentication operates from the United States; Saver Cloud Functions use Firebase's default US region unless a function specifies otherwise; and global providers such as Cloudflare, Vercel, Google, Apple, RevenueCat, Paddle, Discord, Resend, Web3Forms, and their subprocessors may process data in the United States or other countries.
+Saver's primary Cloud Firestore database is configured for Firebase's `eur3` European multi-region, and the servers for the feedback board, Saver Translate, Saver Support, and the Discord bot are in Germany. Not every component remains in the EEA: Firebase Authentication operates from the United States; Saver Cloud Functions use Firebase's default US region unless a function specifies otherwise; and global providers such as Cloudflare, Vercel, Google, Apple, RevenueCat, Paddle, Discord, GitHub, Resend, Web3Forms, Namecheap, WhatsApp, and their subprocessors may process data in the United States or other countries.
 
 Where GDPR Chapter V applies, transfers are protected by an adequacy decision, the EU-US Data Privacy Framework where applicable to the recipient, the European Commission's Standard Contractual Clauses with supplementary measures where appropriate, or another lawful transfer mechanism. We do not rely on accepting the Terms of Service as consent to routine international transfers.
 
@@ -391,25 +571,29 @@ You may contact us for more information about the safeguard relevant to a partic
 
 <span id="inforetain"></span>
 
-## 12. Retention and deletion
+## 13. Retention and deletion
 
 We keep data only for as long as needed for the purpose described, taking account of account status, user controls, shared-content integrity, security, disputes, provider rules, backup cycles, and legal requirements.
 
-- **Account and synced content:** generally kept while the account or content remains active, then deleted or de-identified after a valid deletion action or request, subject to the exceptions below and technical backup or cleanup cycles. Some nested cloud records can require separate server-side cleanup after an automated control removes the active parent account or space record. A verified erasure request asks us to inspect and complete that cleanup.
+- **Account and synced content:** generally kept while the account or content remains active, then deleted or de-identified after a valid deletion action or request, subject to the exceptions below and technical backup or cleanup cycles. Some nested cloud records can require separate server-side cleanup after an automated control removes the active parent account or space record. A verified erasure request asks us to inspect and complete that cleanup. Before you can delete your account in the app, you have to delete the synced spaces you own.
+- **Reminders and focus entries:** kept until you delete them or your account. A reminder stays stored after it has been delivered. Your time zone stays in your account until you delete the account.
+- **Push identifiers:** removed when you sign out on the device, when Google reports that they are no longer valid, or when you delete your account. If the device is offline when you sign out, the identifier can remain until one of the other events.
+- **Connected tablets:** the access token and device name remain until you revoke the tablet or delete your account. Unused pairing codes are deleted after they expire, usually within a day.
 - **Shared content:** content contributed to another person's space may remain with the space after you leave or delete your account. We assess valid deletion and anonymisation requests against other members' rights and legal obligations.
-- **Local and extension data:** offline spaces, app databases, Firestore caches, preferences, provider caches, extension preferences, and other local copies can remain after sign-out. Delete local spaces and items, use any available reset control, clear the app or extension data, or uninstall the relevant client. Signing out alone is not a device-data erasure request.
+- **Local and extension data:** offline spaces, app databases, Firestore caches, preferences, provider caches, extension preferences, and other local copies can remain after you sign out or delete your account. Delete local spaces and items, use any available reset control, clear the app or extension data, or uninstall the relevant client. Signing out or deleting the account alone does not erase the data on your device.
 - **Authentication:** Firebase retains authentication records while the account exists. Firebase states that logged authentication IP addresses are kept for a few weeks and that other authentication data is removed from live and backup systems within up to 180 days after the customer initiates deletion.
 - **Invitations and security records:** an invitation's expiry prevents further valid use, but invitation, abuse-prevention, event, and audit records may remain for security, quota enforcement, dispute handling, and legal compliance until no longer needed.
-- **Discord:** an active account mapping and its bot preferences are removed when you disconnect Discord or complete account deletion. Saver items created from Discord remain until deleted like other Saver content. Copies sent back to Discord remain under Discord and channel controls. Guild appearance settings can remain until they are reset or no longer needed for the guild feature.
+- **Discord:** an active account mapping and its bot preferences are removed when you disconnect Discord or complete account deletion. A technical record with your Discord user ID and the state of the subscription check can remain after that; you can ask us to delete it. Saver items created from Discord remain until deleted like other Saver content. Copies sent back to Discord remain under Discord and channel controls. Guild appearance settings can remain until they are reset or no longer needed for the guild feature. The guild ID, the ID of the last editor, and the time of the change can remain after a reset.
 - **Purchases:** Saver and payment providers retain purchase, entitlement, refund, tax, fraud, and accounting records for their legitimate and statutory periods. Provider records are not erased merely because a Saver account is deleted.
-- **Support:** we retain correspondence for as long as needed to answer the request, maintain an appropriate support history, resolve disputes, and comply with law. Web3Forms states that form submissions may be retained for up to three years unless deleted sooner or a shorter plan period applies.
-- **Technical logs:** hosting, authentication, function, bot, CDN, and security providers keep logs for their documented operational or security periods; records connected to an incident or claim may be retained longer where necessary.
+- **Support:** requests in Saver Support are deleted after the periods in section 9. For emails, WhatsApp messages, and the contact form, we retain correspondence for as long as needed to answer the request, maintain an appropriate support history, resolve disputes, and comply with law. Web3Forms states that form submissions may be retained for up to three years unless deleted sooner or a shorter plan period applies.
+- **Feedback board and Saver Translate:** kept and deleted as described in section 9.
+- **Technical logs:** hosting, authentication, function, bot, CDN, and security providers keep logs for their documented operational or security periods; the server for the feedback board, Saver Translate, and Saver Support keeps its web-server logs for 14 days. Records connected to an incident or claim may be retained longer where necessary.
 
-Account deletion is separate from subscription cancellation. Before deleting an account or local app data, keep your own copy of content you need. Saver does not currently provide a complete automated export in every client, but you may request a copy through section 14.
+Account deletion is separate from subscription cancellation. Before deleting an account or local app data, keep your own copy of content you need. Saver does not currently provide a complete automated export in every client, but you may request a copy through section 15.
 
 <span id="infosafe"></span>
 
-## 13. Security
+## 14. Security
 
 We use measures appropriate to the nature of the data and Services, including encrypted transport, provider encryption at rest for supported cloud services, Firebase authentication and access rules, permission-based shared spaces, App Check and reCAPTCHA abuse protection, restricted administrative access, and service-provider agreements.
 
@@ -423,7 +607,7 @@ If you believe your account or data is at risk, contact [support@saver-app.dev](
 <span id="request"></span>
 <span id="withdrawconsent"></span>
 
-## 14. Your rights and choices
+## 15. Your rights and choices
 
 Depending on the law that applies, you may have rights to:
 
@@ -436,7 +620,7 @@ Depending on the law that applies, you may have rights to:
 - withdraw consent for future processing where consent is the legal basis; and
 - lodge a complaint with a data-protection authority.
 
-Use available account and content controls first where convenient. To request access, correction, export, deletion, restriction, or an objection, visit the [Personal Data Request page](/data-request) or email [support@saver-app.dev](mailto:support@saver-app.dev). We may need to verify your identity and authority. Rights are not absolute; for example, legal retention duties and other users' rights in shared content can limit a request.
+Use available account and content controls first where convenient. To request access, correction, export, deletion, restriction, or an objection, visit the [Personal Data Request page](/data-request), send a request through [Saver Support](https://support.saver-app.com), or email [support@saver-app.dev](mailto:support@saver-app.dev). We may need to verify your identity and authority. Rights are not absolute; for example, legal retention duties and other users' rights in shared content can limit a request.
 
 You may complain to the authority where you live or work or where an alleged infringement occurred. Saver's lead local authority is the [State Commissioner for Data Protection and Freedom of Information North Rhine-Westphalia](https://www.ldi.nrw.de/).
 
@@ -444,7 +628,7 @@ Saver does not use personal data for targeted advertising, sell it, or make deci
 
 <span id="children"></span>
 
-## 15. Children
+## 16. Children
 
 Saver is not directed to children under 13 or under any higher minimum age required by applicable law or the platform through which they use Saver. A minor who cannot validly agree to the Services independently must have a parent or legal guardian act as required by local law.
 
@@ -452,7 +636,7 @@ If you believe a child used Saver contrary to these requirements, contact [conta
 
 <span id="policyupdates"></span>
 
-## 16. Changes and contact
+## 17. Changes and contact
 
 We may update this policy when the Services, providers, or legal requirements change. The date at the top identifies the current version. If a change materially affects ongoing processing, we will provide additional notice where required.
 

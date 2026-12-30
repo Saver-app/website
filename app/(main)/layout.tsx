@@ -10,6 +10,8 @@ import {
   SITE_URL,
   THEME,
   WEB_APP_URL,
+  FEEDBACK_URL,
+  TRANSLATE_URL,
   X_URL,
   YOUTUBE_URL,
 } from "@/constants";
@@ -173,7 +175,7 @@ export default function RootLayout({
                     title="Support"
                     links={[
                       { label: "Contact Us", href: "/support" },
-                      { label: "Feedback & Roadmap", href: "https://saverapp.canny.io", external: true },
+                      { label: "Feedback & Roadmap", href: FEEDBACK_URL, external: true },
                     ]}
                   />
                   <MultiColumnFooter.Column
@@ -194,6 +196,7 @@ export default function RootLayout({
                       { label: "Discord", href: DISCORD_INVITE_URL, external: true },
                       { label: "Patreon", href: PATREON_URL, external: true },
                       { label: "Reddit", href: REDDIT_URL, external: true },
+                      { label: "Help Translate", href: TRANSLATE_URL, external: true },
                     ]}
                   />
                   <MultiColumnFooter.Column
